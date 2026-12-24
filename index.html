@@ -163,7 +163,37 @@
     background: linear-gradient(155deg, rgba(212,255,63,0.10), rgba(255,95,176,0.08));
     border: 1px solid rgba(255,255,255,0.16);
   }
-  .mobile-bubble-hint { display: none; }
+  /* Glossy round stickers around the hero portrait (desktop + mobile) */
+  .bubble-sticker {
+    position: absolute; z-index: 4;
+    width: 112px; height: 112px; border-radius: 999px;
+    background: radial-gradient(circle at 30% 25%, #FF8DC7 0%, #FF5FB0 58%, #E03A8F 100%);
+    color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.5);
+    box-shadow: 0 14px 34px rgba(255,95,176,0.42), inset 0 2px 6px rgba(255,255,255,0.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 13px; line-height: 1.25;
+    letter-spacing: 0; padding: 10px; cursor: pointer;
+    transform: rotate(-10deg);
+    animation: floaty 4.5s ease-in-out infinite;
+    transition: transform .25s ease;
+  }
+  .bubble-sticker:hover { transform: rotate(-4deg) scale(1.06); }
+  .bubble-sticker-pos { top: 310px; left: -64px; }
+
+  .tg-sticker {
+    position: absolute; z-index: 4; top: 108px; right: -74px;
+    padding: 12px 18px; border-radius: 999px;
+    background: rgba(20, 17, 26, 0.82); backdrop-filter: blur(12px);
+    border: 1px solid rgba(212,255,63,0.45);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D4FF3F;
+    transform: rotate(6deg);
+    animation: floaty 5.5s ease-in-out infinite; animation-delay: -1.5s;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .tg-sticker:hover { transform: rotate(2deg) scale(1.05); border-color: #FF5FB0; color: #FF5FB0; }
+
+  .top-nav { display: flex; flex-wrap: wrap; gap: 28px; }
   .scroll-top-btn {
     position: fixed; right: 20px; bottom: 22px; z-index: 8000;
     width: 46px; height: 46px; border-radius: 999px;
@@ -188,14 +218,19 @@
     .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    .chrome-icons, .hero-tag { display: none; }
-    .mobile-bubble-hint {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 16px; padding: 8px 16px; border-radius: 999px;
-      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24);
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F5F2FA;
-      letter-spacing: 0.04em;
+    .chrome-icons, .tg-sticker { display: none; }
+    .top-nav {
+      width: 100%; gap: 8px;
     }
+    .top-nav a {
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px; letter-spacing: 0.05em;
+    }
+    .bubble-sticker {
+      width: 88px; height: 88px; font-size: 11px; padding: 8px;
+    }
+    .bubble-sticker-pos { top: 20px; left: auto; right: 6px; transform: rotate(8deg); }
     .hero-h1 { font-size: 17.5vw !important; margin-top: -36vw !important; line-height: 0.88 !important; }
     .m-br { display: inline !important; }
     .contact-h2 { font-size: clamp(28px, 8.2vw, 42px) !important; white-space: normal !important; }
@@ -219,7 +254,7 @@
 
   <header style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">
     <a href="#top" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0; text-transform: none">Влада Гришанкина</a>
-    <nav aria-label="Основная навигация" style="display: flex; flex-wrap: wrap; gap: 28px">
+    <nav aria-label="Основная навигация" class="top-nav">
       <a href="#works">Кейсы</a>
       <a href="#about">Обо мне</a>
       <a href="#services">Направления</a>
@@ -235,16 +270,14 @@
       <span>Портфолио 2026</span>
     </div>
 
-    <span class="mobile-bubble-hint">нажми на&nbsp;жвачку ✦</span>
-
-    <div style="position: relative; margin-top: 8px; width: 540px; max-width: 92%">
+    <div style="position: relative; margin-top: 12px; width: 540px; max-width: 92%">
       <button type="button" aria-label="Лопнуть пузырь жвачки" id="hero-btn" class="hero-fade" style="display: block; width: 100%; aspect-ratio: 720 / 1000; padding: 0; border: 0; background: #000000; position: relative; overflow: hidden; cursor: pointer">
         <video data-hero="idle" src="assets/hero/demo_02.mp4" poster="assets/hero/demo_03.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.28s"></video>
         <div class="hero-sprite" aria-hidden="true" style="position: absolute; inset: 0; background-size: 600% 600%; background-position: 0% 0%; opacity: 0; transition: opacity 0.22s; will-change: background-position"></div>
         <video data-hero="pop" src="assets/hero/demo_04.mp4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s"></video>
       </button>
-      <span class="hero-tag" style="position: absolute; top: 120px; right: -110px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); font-size: 14px; pointer-events: none">tg: @vladagrishankina</span>
-      <span class="hero-tag" style="position: absolute; top: 370px; left: -120px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); font-size: 14px; pointer-events: none">кликни на&nbsp;жвачку ✦</span>
+      <a href="https://t.me/vladagrishankina" class="tg-sticker">tg: @vladagrishankina</a>
+      <button type="button" id="bubble-sticker-btn" class="bubble-sticker bubble-sticker-pos" aria-label="Лопнуть пузырь жвачки"><span>Нажми</span><span>на&nbsp;жвачку</span><span style="font-size: 12px; margin-top: 2px">✦</span></button>
     </div>
 
     <h1 class="hero-h1" aria-label="Portfolio" style="margin: -220px 0 0; position: relative; z-index: 2; pointer-events: none; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(56px, 9.8vw, 160px); line-height: 0.9; letter-spacing: -0.03em; text-align: center; white-space: nowrap; filter: drop-shadow(0 14px 30px rgba(205,184,255,0.35))"><span class="chrome-l">P</span><span class="chrome-l">O</span><span class="chrome-l">R</span><span class="chrome-l">T</span><br class="m-br"><span class="chrome-l">F</span><span class="chrome-l">O</span><span class="chrome-l">L</span><span class="chrome-l">I</span><span class="chrome-l">O</span></h1>
@@ -684,13 +717,16 @@
     };
     requestAnimationFrame(trackTick);
 
-    heroBtn.addEventListener('click', () => {
+    const triggerPop = () => {
       if (mode === 'pop') return;
       clearTimeout(idleT);
       popv.currentTime = 0;
       popv.play().catch(() => {});
       setMode('pop');
-    });
+    };
+    heroBtn.addEventListener('click', triggerPop);
+    const stickerBtn = $('#bubble-sticker-btn');
+    if (stickerBtn) stickerBtn.addEventListener('click', triggerPop);
     popv.addEventListener('ended', () => setMode('idle'));
   }
 
