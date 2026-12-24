@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÉRA Clinic — Комплексный кейс (Брендборд • Полиграфия • Instagram)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    :root {
+      --olive: #4A5546;
+      --olive-dark: #343C31;
+      --ivory: #F9F6F0;
+      --ivory-pure: #FDFBF7;
+      --sand: #EAE2D6;
+      --sand-deep: #D8C7B4;
+      --ink: #262320;
+      --ink-muted: #655E56;
+      --bronze: #B38466;
+      --border: #E4DDD2;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #E8E3DA;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slide container: 297mm x 210mm (A4 Landscape) for Behance & PDF */
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      margin: 24px auto;
+      background: var(--ivory);
+      position: relative;
+      overflow: hidden;
+      padding: 15mm 18mm 13mm;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(38, 35, 32, 0.14);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      * {
+        box-shadow: none !important;
+        filter: none !important;
+      }
+      .slide {
+        margin: 0;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .bcard,
+      .cert-card,
+      .menu-sheet,
+      .story-phone,
+      .search-bar {
+        border: 1px solid #D9D0C3 !important;
+      }
+      .envelope {
+        border: 1px solid #394236 !important;
+      }
+      .seal {
+        border: 2px solid #FDFBF7 !important;
+      }
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-size: 8.5pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      font-weight: 600;
+    }
+
+    .slide-meta {
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: 26pt;
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .slide-title em {
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ==================== SLIDE 1: BRANDBOARD (Glow Reference Style) ==================== */
+    .bb-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .bb-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .logo-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .logo-tile {
+      border-radius: 12px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 86px;
+    }
+
+    .logo-tile.olive {
+      grid-column: 1 / -1;
+      background: var(--olive);
+      color: var(--ivory-pure);
+      min-height: 98px;
+    }
+
+    .logo-tile.light {
+      background: var(--ivory-pure);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .logo-tile.sand {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .logo-main {
+      font-family: var(--font-serif);
+      font-size: 38pt;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 7.5pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.78;
+    }
+
+    .logo-script-pair {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-script-pair .word {
+      font-family: var(--font-serif);
+      font-size: 24pt;
+      letter-spacing: 0.14em;
+      line-height: 1;
+    }
+
+    .logo-script-pair .script {
+      font-family: var(--font-script);
+      font-size: 16pt;
+      color: var(--bronze);
+      margin-top: -4px;
+    }
+
+    .fonts-box {
+      background: var(--ivory-pure);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .font-sample .aa {
+      font-size: 26pt;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .font-sample.serif .aa { font-family: var(--font-serif); color: var(--olive); }
+    .font-sample.sans .aa { font-family: var(--font-sans); font-weight: 300; }
+    .font-sample.script .aa { font-family: var(--font-script); color: var(--bronze); font-size: 28pt; }
+
+    .font-sample .name {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .font-sample .role {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      background: var(--ivory-pure);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .swatch {
+      text-align: center;
+    }
+
+    .swatch-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 1px solid rgba(38, 35, 32, 0.1);
+    }
+
+    .swatch-hex {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: monospace;
+    }
+
+    .swatch-lbl {
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .bb-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.15fr 0.85fr;
+      gap: 10px;
+    }
+
+    .mood-img {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: var(--sand);
+    }
+
+    .mood-img.tall {
+      grid-row: 1 / 3;
+    }
+
+    .mood-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mood-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(253, 251, 247, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 7.2pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ==================== SLIDE 2: PRINT MATERIALS (3 Deliverables) ==================== */
+    .print-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr 1fr;
+      gap: 18px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .print-col {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .print-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .print-col-num {
+      font-family: var(--font-serif);
+      font-size: 13pt;
+      color: var(--bronze);
+    }
+
+    .print-col-name {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .print-col-spec {
+      font-size: 7.5pt;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Business cards */
+    .bcard-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    .bcard {
+      background: var(--ivory-pure);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 26px rgba(38, 35, 32, 0.1);
+      border: 1px solid rgba(38, 35, 32, 0.06);
+      aspect-ratio: 90 / 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bcard.olive {
+      background: var(--olive);
+      color: var(--ivory-pure);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .bcard-back-title {
+      font-family: var(--font-serif);
+      font-size: 12pt;
+      color: var(--olive);
+      font-style: italic;
+    }
+
+    .bcard-lines {
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      line-height: 1.9;
+    }
+
+    .bcard-line-rule {
+      border-bottom: 1px solid var(--sand-deep);
+      display: inline-block;
+      width: 68%;
+      margin-left: 4px;
+    }
+
+    /* Gift Certificate in Olive Envelope */
+    .cert-wrap {
+      margin: auto 0;
+      position: relative;
+      padding-top: 34px;
+    }
+
+    .cert-card {
+      background: var(--ivory-pure);
+      border-radius: 10px;
+      padding: 18px 20px 38px;
+      width: 88%;
+      margin: 0 auto -22px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 12px 28px rgba(38, 35, 32, 0.14);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cert-kicker {
+      font-size: 6.8pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 4px;
+    }
+
+    .cert-title {
+      font-family: var(--font-serif);
+      font-size: 18pt;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .cert-sum {
+      font-family: var(--font-serif);
+      font-size: 15pt;
+      color: var(--olive);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .cert-note {
+      font-size: 7pt;
+      color: var(--ink-muted);
+    }
+
+    .envelope {
+      background: var(--olive);
+      border-radius: 10px;
+      height: 102px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 14px 30px rgba(38, 35, 32, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-pure);
+    }
+
+    .seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bronze);
+      color: var(--ivory-pure);
+      font-family: var(--font-serif);
+      font-size: 12pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Price Menu Booklet */
+    .menu-sheet {
+      background: var(--ivory-pure);
+      border-radius: 10px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 28px rgba(38, 35, 32, 0.1);
+      border: 1px solid var(--border);
+      margin: auto 0;
+    }
+
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .menu-brand {
+      font-family: var(--font-serif);
+      font-size: 16pt;
+      letter-spacing: 0.12em;
+    }
+
+    .menu-sub {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+    }
+
+    .menu-cat {
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--olive);
+      font-weight: 700;
+      margin: 9px 0 5px;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      padding: 4px 0;
+      border-bottom: 1px dashed #E9E2D8;
+      color: var(--ink);
+    }
+
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row strong { font-weight: 600; color: var(--olive); }
+
+    /* ==================== SLIDE 3: 4 STORIES (Skin Love Style) ==================== */
+    .stories-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .story-phone {
+      aspect-ratio: 9 / 16;
+      max-height: 146mm;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 36px rgba(38, 35, 32, 0.14);
+      border: 1px solid rgba(38, 35, 32, 0.08);
+    }
+
+    /* Story 1: Editorial Light + B&W/Warm Photo */
+    .s1 {
+      background: var(--ivory-pure);
+      padding: 16px 14px 12px;
+      justify-content: space-between;
+    }
+
+    .s-micro {
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .s1-title {
+      font-family: var(--font-serif);
+      font-size: 16pt;
+      line-height: 1.08;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .s1-title em { font-style: italic; color: var(--olive); }
+
+    .s1-photo {
+      height: 50%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .s1-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.04);
+    }
+
+    .s1-bottom {
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 13pt;
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    /* Story 2: Checklist (Skin Love style) */
+    .s2 {
+      background: var(--ivory-pure);
+    }
+
+    .s2-top {
+      height: 44%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .s2-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s2-top-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(38,35,32,0.1) 0%, rgba(52,60,49,0.78) 100%);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--ivory-pure);
+    }
+
+    .s2-top-overlay h4 {
+      font-family: var(--font-serif);
+      font-size: 15pt;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .s2-body {
+      padding: 13px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .s2-check {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .s2-circle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.3px solid var(--olive);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Story 3: Device on warm sand */
+    .s3 {
+      background: #D5C2AC;
+      padding: 16px 14px 12px;
+      justify-content: space-between;
+      color: var(--ink);
+    }
+
+    .s3-title {
+      font-family: var(--font-serif);
+      font-size: 15.5pt;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .s3-photo {
+      height: 54%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 8px 0;
+      box-shadow: 0 10px 22px rgba(38, 35, 32, 0.14);
+    }
+
+    .s3-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s3-pill {
+      background: rgba(253, 251, 247, 0.85);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 7.2pt;
+      line-height: 1.35;
+    }
+
+    /* Story 4: Dark Olive CTA (-20%) */
+    .s4 {
+      background: var(--olive-dark);
+      color: var(--ivory-pure);
+      padding: 16px 14px 14px;
+      justify-content: space-between;
+    }
+
+    .s4-brand {
+      font-family: var(--font-serif);
+      font-size: 24pt;
+      letter-spacing: 0.14em;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .s4-photo {
+      height: 46%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .s4-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .s4-offer {
+      font-family: var(--font-serif);
+      font-size: 15pt;
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .s4-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(253,251,247,0.2);
+      padding-top: 8px;
+      font-size: 7.5pt;
+      color: var(--sand-deep);
+    }
+
+    .s4-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--sand-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== SLIDE 4: INSTAGRAM FEED GRID (9 Posts: Noeka + Nu Wave + Aurelia) ==================== */
+    .ig-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .ig-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ig-profile-card {
+      background: var(--ivory-pure);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .ig-handle {
+      font-weight: 700;
+      font-size: 10.5pt;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ig-ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--olive);
+      color: var(--ivory-pure);
+      font-family: var(--font-serif);
+      font-size: 12pt;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-bio {
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      margin-bottom: 12px;
+    }
+
+    .highlights {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .hl-item {
+      text-align: center;
+      font-size: 6.5pt;
+      color: var(--ink-muted);
+    }
+
+    .hl-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sand);
+      border: 1px solid var(--bronze);
+      margin: 0 auto 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 9pt;
+      color: var(--olive);
+    }
+
+    .ig-notes {
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 8pt;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .ig-notes strong { color: var(--ink); }
+
+    /* 3x3 Feed Grid */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 142mm;
+      height: 142mm;
+      margin: 0 auto;
+    }
+
+    .post {
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid rgba(38, 35, 32, 0.06);
+    }
+
+    .post img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .post .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(38, 35, 32, 0.34);
+      z-index: 1;
+    }
+
+    .post .z2 { position: relative; z-index: 2; }
+
+    .p-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 3;
+      background: rgba(253, 251, 247, 0.85);
+      color: var(--ink);
+      font-size: 6pt;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Post 1: Viral Search Bar (Nu Wave style) */
+    .p1 { background: #E9DFD2; }
+    .search-bar {
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 6.5pt;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin: 4px 0 6px;
+      width: 96%;
+    }
+    .answer-pill {
+      background: var(--olive);
+      color: var(--ivory-pure);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 6.2pt;
+    }
+
+    /* Post 3: Do's & Don't (Noeka style) */
+    .p3 { background: var(--ivory-pure); }
+    .dos-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      width: 100%;
+      margin-top: 6px;
+      text-align: left;
+    }
+    .dos-box {
+      background: var(--sand);
+      border-radius: 5px;
+      padding: 5px 6px;
+      font-size: 5.8pt;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Post 5: Course Infographic (Skin Love/Aesthetic) */
+    .p5 { background: #EFE7DB; }
+    .mini-foll {
+      display: flex;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .mini-foll div {
+      background: var(--ivory-pure);
+      border: 1px solid var(--sand-deep);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 5.8pt;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    /* Post 7: Schedule (Aurelia dark olive) */
+    .p7 { background: var(--olive-dark); color: var(--ivory-pure); }
+    .p7-title { font-family: var(--font-serif); font-size: 13pt; margin-bottom: 5px; }
+    .p7-hours { font-size: 6.5pt; line-height: 1.65; opacity: 0.85; }
+
+    /* Post 9: Script + Serif Editorial */
+    .p9 { background: var(--sand-deep); color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: BRANDBOARD ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="slide-kicker">Концепт-проект №1 &mdash; SÉRA Clinic</div>
+      <div class="slide-meta">01 / Брендборд и визуальная система</div>
+    </div>
+
+    <h1 class="slide-title">Фирменный стиль и <em>эстетика</em> бренда</h1>
+
+    <div class="bb-grid">
+      <div class="bb-left">
+        <div class="logo-showcase">
+          <div class="logo-tile olive">
+            <div class="logo-main">SÉRA</div>
+            <div class="logo-sub">Лазерная эпиляция и эстетика</div>
+          </div>
+          <div class="logo-tile light">
+            <div class="logo-script-pair">
+              <span class="word">SÉRA</span>
+              <span class="script">skin clinic</span>
+            </div>
+          </div>
+          <div class="logo-tile sand">
+            <div style="font-family: var(--font-serif); font-size: 28pt; color: var(--olive); line-height: 1;">S</div>
+            <div style="font-size: 6.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); margin-top: 4px;">Монограмма / Аватар</div>
+          </div>
+        </div>
+
+        <div class="fonts-box">
+          <div class="font-sample serif">
+            <div class="aa">Aa</div>
+            <div class="name">Cormorant Garamond</div>
+            <div class="role">Заголовки • Editorial</div>
+          </div>
+          <div class="font-sample sans">
+            <div class="aa">Aa</div>
+            <div class="name">Manrope</div>
+            <div class="role">Тексты и интерфейс</div>
+          </div>
+          <div class="font-sample script">
+            <div class="aa">Aa</div>
+            <div class="name">Caveat</div>
+            <div class="role">Акценты в SMM</div>
+          </div>
+        </div>
+
+        <div class="palette-row">
+          <div class="swatch">
+            <div class="swatch-circle" style="background: #4A5546;"></div>
+            <div class="swatch-hex">#4A5546</div>
+            <div class="swatch-lbl">Олива</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-circle" style="background: #F9F6F0;"></div>
+            <div class="swatch-hex">#F9F6F0</div>
+            <div class="swatch-lbl">Айвори</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-circle" style="background: #D8C7B4;"></div>
+            <div class="swatch-hex">#D8C7B4</div>
+            <div class="swatch-lbl">Песок</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-circle" style="background: #B38466;"></div>
+            <div class="swatch-hex">#B38466</div>
+            <div class="swatch-lbl">Бронза</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-circle" style="background: #262320;"></div>
+            <div class="swatch-hex">#262320</div>
+            <div class="swatch-lbl">Графит</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bb-right">
+        <div class="mood-img tall">
+          <img src="images/hero.jpg" alt="Moodboard Hero" />
+          <span class="mood-tag">Свет и кожа</span>
+        </div>
+        <div class="mood-img">
+          <img src="images/interior.jpg" alt="Moodboard Interior" />
+          <span class="mood-tag">Пространство</span>
+        </div>
+        <div class="mood-img">
+          <img src="images/laser.jpg" alt="Moodboard Tech" />
+          <span class="mood-tag">Технологии</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>SÉRA CLINIC • КОНЦЕПТ-ПРОЕКТ КОМПЛЕКСНОЙ УПАКОВКИ</span>
+      <span>01</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: PRINT MATERIALS ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="slide-kicker">Концепт-проект №1 &mdash; SÉRA Clinic</div>
+      <div class="slide-meta">02 / Полиграфия (3 носителя)</div>
+    </div>
+
+    <h1 class="slide-title">Тактильная <em>полиграфия</em> для клиники</h1>
+
+    <div class="print-grid">
+      <!-- 1. Business Card -->
+      <div class="print-col">
+        <div class="print-col-head">
+          <span class="print-col-name">Визитка-памятка</span>
+          <span class="print-col-num">(01)</span>
+        </div>
+        <div class="bcard-stack">
+          <div class="bcard olive">
+            <div style="font-family: var(--font-serif); font-size: 22pt; letter-spacing: 0.16em;">SÉRA</div>
+            <div style="font-size: 6.5pt; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; margin-top: 4px;">Лазер и эстетика</div>
+          </div>
+          <div class="bcard">
+            <div class="bcard-back-title">Ваш следующий визит</div>
+            <div class="bcard-lines">
+              Дата: <span class="bcard-line-rule"></span><br />
+              Время: <span class="bcard-line-rule"></span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 6.8pt; color: var(--ink-muted);">
+              <span>+7 (495) 000-00-00</span>
+              <span>@sera.clinic</span>
+            </div>
+          </div>
+        </div>
+        <div class="print-col-spec">Плотный хлопок 350 г/м², матовая ламинация. Оборот с датой визита клиенты хранят в кошельке.</div>
+      </div>
+
+      <!-- 2. Gift Certificate -->
+      <div class="print-col">
+        <div class="print-col-head">
+          <span class="print-col-name">Подарочный сертификат</span>
+          <span class="print-col-num">(02)</span>
+        </div>
+        <div class="cert-wrap">
+          <div class="cert-card">
+            <div class="cert-kicker">Подарочный сертификат</div>
+            <div class="cert-title">Ритуал заботы<br />о себе</div>
+            <div class="cert-sum">10 000 ₽</div>
+            <div class="cert-note">Действует на любую процедуру или комплекс в клинике SÉRA в течение 6 месяцев</div>
+          </div>
+          <div class="envelope">
+            <div class="seal">S</div>
+            <div style="font-family: var(--font-serif); font-size: 16pt; letter-spacing: 0.18em; margin-top: 10px;">SÉRA</div>
+            <div style="font-size: 6.5pt; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65;">С заботой о коже</div>
+          </div>
+        </div>
+        <div class="print-col-spec">Открытка цвета айвори в дизайнерском оливковом конверте с бронзовой наклейкой-пломбой.</div>
+      </div>
+
+      <!-- 3. Price Menu -->
+      <div class="print-col">
+        <div class="print-col-head">
+          <span class="print-col-name">Меню процедур (прайс)</span>
+          <span class="print-col-num">(03)</span>
+        </div>
+        <div class="menu-sheet">
+          <div class="menu-head">
+            <span class="menu-brand">SÉRA</span>
+            <span class="menu-sub">Меню процедур</span>
+          </div>
+          <div class="menu-cat">Комплексы лазерной эпиляции</div>
+          <div class="menu-row"><span>S: Подмышки + бикини</span><strong>4 900 ₽</strong></div>
+          <div class="menu-row"><span>M: Подмышки + бикини + голени</span><strong>7 500 ₽</strong></div>
+          <div class="menu-row"><span>L: Всё тело полностью</span><strong>10 900 ₽</strong></div>
+
+          <div class="menu-cat">Эстетика и уход</div>
+          <div class="menu-row"><span>Фотоомоложение лица</span><strong>6 800 ₽</strong></div>
+          <div class="menu-row"><span>Уход «Сияние и барьер»</span><strong>4 500 ₽</strong></div>
+          <div class="menu-row"><span>Диагностика кожи врача</span><strong>0 ₽</strong></div>
+
+          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 6.8pt; color: var(--bronze); text-align: center;">
+            −20% на первый визит по записи через сайт или Telegram
+          </div>
+        </div>
+        <div class="print-col-spec">Двусторонний буклет А5 для зоны ресепшена с акцентом на выгодные комплексы зон.</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>SÉRA CLINIC • ПОЛИГРАФИЯ В ЕДИНОЙ ДИЗАЙН-СИСТЕМЕ</span>
+      <span>02</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: 4 STORIES (Skin Love Style) ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="slide-kicker">Концепт-проект №1 &mdash; SÉRA Clinic</div>
+      <div class="slide-meta">03 / Система сторис (9:16)</div>
+    </div>
+
+    <h1 class="slide-title">Серия прогревающих <em>сторис</em> для запуска</h1>
+
+    <div class="stories-row">
+      <!-- Story 1 -->
+      <div class="story-phone s1">
+        <div>
+          <div class="s-micro"><span>(01)</span><span>SÉRA</span></div>
+          <div class="s1-title">Если ваша цель — <em>идеально гладкая</em> кожа</div>
+        </div>
+        <div class="s1-photo">
+          <img src="images/hero.jpg" alt="Story 1" />
+        </div>
+        <div>
+          <div class="s1-bottom">— лазерное решение</div>
+          <div class="s-micro" style="margin-top: 6px; opacity: 0.6;"><span>laser</span><span>epilation</span></div>
+        </div>
+      </div>
+
+      <!-- Story 2 -->
+      <div class="story-phone s2">
+        <div class="s2-top">
+          <img src="images/interior.jpg" alt="Story 2" />
+          <div class="s2-top-overlay">
+            <div style="font-size: 6.5pt; letter-spacing: 0.14em; opacity: 0.8;">(02)</div>
+            <h4>Почему лазерная<br />эпиляция работает:</h4>
+          </div>
+        </div>
+        <div class="s2-body">
+          <div class="s2-check"><span class="s2-circle"></span><span>Уже после 1–2 визитов волосы растут заметно медленнее и реже</span></div>
+          <div class="s2-check"><span class="s2-circle"></span><span>Исчезают раздражение, вросшие волосы и колючесть</span></div>
+          <div class="s2-check"><span class="s2-circle"></span><span>Комфортное охлаждение до −5°C без боли</span></div>
+          <div class="s2-check"><span class="s2-circle"></span><span>Экономия времени каждый день — гладкая кожа надолго</span></div>
+        </div>
+      </div>
+
+      <!-- Story 3 -->
+      <div class="story-phone s3">
+        <div>
+          <div class="s-micro" style="color: var(--olive);"><span>(03)</span><span>АППАРАТ</span></div>
+          <div class="s3-title">На чём мы<br />работаем:</div>
+        </div>
+        <div class="s3-photo">
+          <img src="images/laser.jpg" alt="Story 3" />
+        </div>
+        <div class="s3-pill">
+          <strong>Диодный лазер с медлицензией</strong><br />
+          Индивидуальная настройка под светлый и смуглый фототип.
+        </div>
+      </div>
+
+      <!-- Story 4 -->
+      <div class="story-phone s4">
+        <div>
+          <div class="s-micro" style="color: var(--sand-deep);"><span>(04)</span><span>ОФФЕР</span></div>
+          <div class="s4-brand">SÉRA</div>
+        </div>
+        <div class="s4-photo">
+          <img src="images/doctor.jpg" alt="Story 4" />
+        </div>
+        <div>
+          <div class="s4-offer">Начните курс с −20% на первый визит</div>
+          <div class="s4-cta">
+            <span>Записаться в директ</span>
+            <span class="s4-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>SÉRA CLINIC • ОФОРМЛЕНИЕ СТОРИС В ЕДИНОЙ СЕТКЕ</span>
+      <span>03</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: INSTAGRAM FEED GRID (9 Posts) ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="slide-kicker">Концепт-проект №1 &mdash; SÉRA Clinic</div>
+      <div class="slide-meta">04 / Визуал ленты Instagram (9 постов + карусели)</div>
+    </div>
+
+    <div class="ig-layout">
+      <div class="ig-info">
+        <h1 class="slide-title" style="font-size: 23pt; margin-bottom: 6px;">Журнальная <em>лента</em> клиники</h1>
+        <div class="ig-profile-card">
+          <div class="ig-handle">
+            <span class="ig-ava">S</span>
+            <span>sera.clinic</span>
+          </div>
+          <div class="ig-bio">
+            <strong>SÉRA • Лазер и эстетика</strong><br />
+            • Медлицензия и врачи-косметологи<br />
+            • Комфортный лазер с охлаждением −5°C<br />
+            • −20% на первый визит по ссылке ↓
+          </div>
+          <div class="highlights">
+            <div class="hl-item"><div class="hl-circle">₽</div>Прайс</div>
+            <div class="hl-item"><div class="hl-circle">★</div>Отзывы</div>
+            <div class="hl-item"><div class="hl-circle">01</div>Лазер</div>
+            <div class="hl-item"><div class="hl-circle">S</div>Врачи</div>
+            <div class="hl-item"><div class="hl-circle">✦</div>Адрес</div>
+          </div>
+        </div>
+
+        <div class="ig-notes">
+          <strong>Почему эта сетка продаёт:</strong><br />
+          • Чередование живых фото, инфографики и типографики даёт «воздух» и журнальный вид.<br />
+          • <strong>Вирусные форматы</strong> (поисковая строка, чек-лист Do's & Don't, схема курса) активно сохраняют и пересылают в директ — это главный сигнал алгоритмов Instagram.
+        </div>
+      </div>
+
+      <!-- 3x3 Visual Feed -->
+      <div class="feed-grid">
+        <!-- 1: Viral Search Bar -->
+        <div class="post p1">
+          <span class="p-badge">Вирусный</span>
+          <div style="font-family: var(--font-script); font-size: 13pt; color: var(--olive);">запрос:</div>
+          <div class="search-bar">Как забыть о бритве и раздражении? 🔍</div>
+          <div style="font-size: 6pt; color: var(--ink-muted); margin-bottom: 4px;">решение:</div>
+          <div class="answer-pill">Курс диодного лазера в SÉRA</div>
+        </div>
+
+        <!-- 2: Hero Photo + Editorial Headline -->
+        <div class="post">
+          <img src="images/hero.jpg" class="bg" alt="Post 2" />
+          <div class="scrim"></div>
+          <div class="z2" style="color: var(--ivory-pure);">
+            <div style="font-size: 6.5pt; letter-spacing: 0.16em; text-transform: uppercase;">Мы открыты</div>
+            <div style="font-family: var(--font-serif); font-size: 15pt; line-height: 1.05; margin-top: 2px;">Гладкая кожа<br /><em>без спешки</em></div>
+          </div>
+        </div>
+
+        <!-- 3: Do's & Don't Carousel -->
+        <div class="post p3">
+          <span class="p-badge">Карусель • 6</span>
+          <div style="font-family: var(--font-serif); font-size: 11.5pt; color: var(--olive); line-height: 1.1;">Подготовка к лазеру</div>
+          <div style="font-family: var(--font-script); font-size: 11pt; color: var(--bronze); margin-top: -2px;">do's & don't</div>
+          <div class="dos-cols">
+            <div class="dos-box"><strong>МОЖНО</strong><br />• Бритва за 24 ч<br />• Мягкий крем</div>
+            <div class="dos-box"><strong>НЕЛЬЗЯ</strong><br />• Воск / сахар<br />• Загар 7 дней</div>
+          </div>
+        </div>
+
+        <!-- 4: Laser Device -->
+        <div class="post">
+          <span class="p-badge">Reels</span>
+          <img src="images/laser.jpg" class="bg" alt="Post 4" />
+          <div class="scrim" style="background: rgba(38,35,32,0.22);"></div>
+          <div class="z2" style="color: var(--ivory-pure); margin-top: auto;">
+            <div style="font-family: var(--font-serif); font-size: 12pt;">Охлаждение −5°C</div>
+          </div>
+        </div>
+
+        <!-- 5: Follicle Infographic Carousel -->
+        <div class="post p5">
+          <span class="p-badge">Карусель • 7</span>
+          <div style="font-family: var(--font-serif); font-size: 12.5pt; color: var(--ink);">КУРС ЛАЗЕРА</div>
+          <div style="font-size: 6pt; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.1em;">что меняется по сеансам</div>
+          <div class="mini-foll">
+            <div>До</div>
+            <div>4–6</div>
+            <div>8–10</div>
+          </div>
+        </div>
+
+        <!-- 6: Doctor Portrait -->
+        <div class="post">
+          <img src="images/doctor.jpg" class="bg" alt="Post 6" />
+          <div class="scrim" style="background: linear-gradient(180deg, transparent 45%, rgba(38,35,32,0.72) 100%);"></div>
+          <div class="z2" style="color: var(--ivory-pure); margin-top: auto;">
+            <div style="font-family: var(--font-script); font-size: 12pt; color: var(--sand-deep);">знакомство</div>
+            <div style="font-family: var(--font-serif); font-size: 11.5pt;">Главный врач SÉRA</div>
+          </div>
+        </div>
+
+        <!-- 7: Dark Olive Hours -->
+        <div class="post p7">
+          <div class="p7-title">Режим работы</div>
+          <div class="p7-hours">
+            ПН–ПТ &nbsp;&nbsp; 10:00 – 21:00<br />
+            СБ–ВС &nbsp;&nbsp; 10:00 – 20:00<br />
+            <span style="color: var(--sand-deep);">ул. Остоженка, 14</span>
+          </div>
+        </div>
+
+        <!-- 8: Clinic Interior -->
+        <div class="post">
+          <span class="p-badge">Reels</span>
+          <img src="images/interior.jpg" class="bg" alt="Post 8" />
+          <div class="scrim" style="background: rgba(38,35,32,0.2);"></div>
+          <div class="z2" style="color: var(--ivory-pure); margin-top: auto;">
+            <div style="font-family: var(--font-serif); font-size: 11.5pt;">Пространство тишины</div>
+          </div>
+        </div>
+
+        <!-- 9: Promo Offer -->
+        <div class="post p9">
+          <div style="font-size: 6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive);">Первый визит</div>
+          <div style="font-family: var(--font-serif); font-size: 24pt; color: var(--olive); line-height: 1; margin: 3px 0;">−20%</div>
+          <div style="font-family: var(--font-script); font-size: 12pt; color: var(--ink);">и диагностика кожи</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>SÉRA CLINIC • ВИЗУАЛЬНАЯ КОНЦЕПЦИЯ INSTAGRAM (9 ПОСТОВ + КАРУСЕЛИ + REELS)</span>
+      <span>04</span>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Влада Гришанкина — Lead Designer · Портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #000000; color: #F5F2FA; font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  .m-br { display: none; }
+  .hero-sprite { background-image: url('assets/hero/demo_00.jpg'); }
+  a { color: #F5F2FA; text-decoration: none; }
+  a:hover { color: #FF5FB0; }
+
+  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+  .about-float { animation: floaty 5s ease-in-out infinite; transition: transform .4s ease; }
+  .about-float:hover { transform: perspective(900px) rotateY(-8deg) rotateX(4deg) scale(1.03); }
+
+  /* Seamless radial fade so hero video/sprite blends softly into pure black with zero hard edge */
+  .hero-fade {
+    -webkit-mask-image: radial-gradient(ellipse 58% 64% at 50% 46%, #000 38%, rgba(0,0,0,0.45) 62%, transparent 88%);
+    mask-image: radial-gradient(ellipse 58% 64% at 50% 46%, #000 38%, rgba(0,0,0,0.45) 62%, transparent 88%);
+  }
+
+  .chrome-l, .pink-l {
+    display: inline-block; -webkit-background-clip: text; background-clip: text;
+    color: transparent; pointer-events: auto;
+    transition: transform .5s cubic-bezier(.34,1.9,.5,1);
+  }
+  .chrome-l { background-image: linear-gradient(180deg, #FFFFFF 0%, #D9D4E6 28%, #8F8AA3 46%, #F3E9FF 56%, #CDB8FF 78%, #FFFFFF 100%); }
+  .pink-l { background-image: linear-gradient(180deg, #FFFFFF 15%, #F7DCEB 68%, #FF94C9 100%); }
+  .chrome-l:hover, .pink-l:hover { transform: scale(1.2, .8) translateY(8%); transition-duration: .18s; }
+
+  .card {
+    margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit;
+    text-align: left; width: 100%; display: flex; flex-direction: column; gap: 10px; cursor: zoom-in;
+  }
+  .card-frame {
+    width: 100%; border-radius: 20px; overflow: hidden;
+    background: #14111A; border: 1px solid rgba(255,255,255,0.1);
+    transition: transform .3s ease, border-color .3s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card:hover .card-frame { transform: translateY(-5px); border-color: rgba(255,95,176,0.55); }
+  .card-frame img { display: block; width: 100%; height: 100%; }
+  .card-frame.fit-cover img { object-fit: cover; }
+  .card-frame.fit-contain { padding: 14px; background: #121018; }
+  .card-frame.fit-contain img { object-fit: contain; border-radius: 12px; }
+  .card-label { font-size: 14px; color: #D8D3E2; line-height: 1.4; }
+
+  .ratio-16-10 { aspect-ratio: 16 / 10; }
+  .ratio-16-9 { aspect-ratio: 16 / 9; }
+  .ratio-4-3 { aspect-ratio: 4 / 3; }
+  .ratio-1-1 { aspect-ratio: 1 / 1; }
+  .ratio-9-16 { aspect-ratio: 9 / 16; }
+  .ratio-strip { aspect-ratio: 545 / 150; }
+
+  .group-block { margin-bottom: 36px; }
+  .group-block:last-child { margin-bottom: 0; }
+  .group-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .group-title {
+    margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 18px; color: #F5F2FA;
+  }
+  .group-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }
+
+  /* SÉRA Clinic Featured Preview — perfectly aligned 50/50 split */
+  .sera-hero-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 24px;
+    align-items: stretch;
+  }
+  .sera-card {
+    background: rgba(14, 12, 19, 0.9); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 26px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .browser-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 44px; padding: 0 16px; background: #181520; border-bottom: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots span { width: 9px; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.25); }
+  .browser-url {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9A3B5;
+    background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 999px;
+  }
+  .iframe-wrap, .sera-media-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #F9F6F0;
+    flex-shrink: 0;
+  }
+  .sera-media-wrap img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+  }
+  .iframe-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0;
+    transform-origin: top left; pointer-events: none;
+  }
+  .sera-info {
+    padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1;
+  }
+  .video-card {
+    background: #14111A; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .video-stage {
+    position: relative; width: 100%; padding: 22px 24px; background: #0B0A10;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .video-stage video {
+    width: 100%; height: auto; max-height: 220px; object-fit: contain; display: block; border-radius: 12px;
+  }
+  .video-meta {
+    padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .proj img { transition: transform .35s ease; cursor: zoom-in; }
+  .proj img:hover { transform: translateY(-4px); }
+
+  .use-cc, .use-cc * { cursor: none !important; }
+  .svc { transition: transform .3s ease, border-color .3s ease; }
+  .svc:hover { transform: translateY(-6px); border-color: #FF5FB0 !important; color: #F5F2FA; }
+
+  .case-pill-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    background: #D4FF3F; color: #0B0B0F !important;
+    transition: transform .2s ease;
+  }
+  .case-pill-btn:hover { transform: translateY(-2px); color: #0B0B0F !important; }
+
+  .lead-box {
+    margin-top: 28px; padding: 24px 28px; border-radius: 24px;
+    background: linear-gradient(135deg, rgba(212,255,63,0.08), rgba(255,95,176,0.08));
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .lead-list {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;
+  }
+  .lead-list li {
+    display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline;
+    font-size: 15.5px; line-height: 1.55; color: #EFEBF7; text-wrap: pretty;
+  }
+  .lead-list li::before {
+    content: "✦"; color: #D4FF3F; font-size: 11px;
+  }
+
+  html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
+  [data-tab][aria-selected="true"] { background: #F5F2FA; color: #0B0B0F; border: 1px solid #F5F2FA; }
+  [data-tab][aria-selected="false"] { background: transparent; color: #F5F2FA; border: 1px solid rgba(255,255,255,0.35); }
+  :focus-visible { outline: 2px solid #D4FF3F; outline-offset: 3px; }
+
+  @media (max-width: 960px) {
+    .sera-hero-grid { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .chrome-icons, .hero-tag { display: none; }
+    .hero-h1 { font-size: 17.5vw !important; margin-top: -36vw !important; line-height: 0.88 !important; }
+    .m-br { display: inline !important; }
+    .contact-h2 { font-size: 15vw !important; }
+    .works-box { padding: 20px !important; border-radius: 28px !important; }
+    .marquee { font-size: 18px !important; }
+    .svc-h2 { margin-top: 0 !important; }
+    .grid-2, .grid-3, .pgrid { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div data-cursor="1" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 34px; pointer-events: none; z-index: 9999; opacity: 0; transition: opacity 0.2s">
+  <img src="assets/hero/demo_01.png" alt="" style="display: block; width: 100%; transform-origin: 6% 3%; transition: transform 0.3s cubic-bezier(.34,1.8,.5,1)">
+</div>
+
+<!-- ==================== HOME VIEW ==================== -->
+<div id="view-home" class="view" style="background: #000000; color: #F5F2FA; overflow: hidden">
+
+  <header style="max-width: 1320px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">
+    <a href="#top" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0; text-transform: none">Влада Гришанкина</a>
+    <nav aria-label="Основная навигация" style="display: flex; flex-wrap: wrap; gap: 28px">
+      <a href="#works">Кейсы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Направления</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="https://t.me/vladagrishankina" style="background: #D4FF3F; color: #0B0B0F; padding: 12px 20px; border-radius: 999px; font-weight: 600">Написать в&nbsp;TG</a>
+  </header>
+
+  <section id="top" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 24px 24px 64px; min-height: 760px; display: flex; flex-direction: column; align-items: center">
+    <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A9A3B5; text-transform: uppercase">
+      <span>Lead Designer · Perfluence &amp; DRIM</span>
+      <span>С февраля 2020 · 6+ лет в&nbsp;дизайне</span>
+      <span>Портфолио 2026</span>
+    </div>
+
+    <div style="position: relative; margin-top: 8px; width: 540px; max-width: 92%">
+      <button type="button" aria-label="Лопнуть пузырь жвачки" id="hero-btn" class="hero-fade" style="display: block; width: 100%; aspect-ratio: 720 / 1000; padding: 0; border: 0; background: #000000; position: relative; overflow: hidden; cursor: pointer">
+        <video data-hero="idle" src="assets/hero/demo_02.mp4" poster="assets/hero/demo_03.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.28s"></video>
+        <div class="hero-sprite" aria-hidden="true" style="position: absolute; inset: 0; background-size: 600% 600%; background-position: 0% 0%; opacity: 0; transition: opacity 0.22s; will-change: background-position"></div>
+        <video data-hero="pop" src="assets/hero/demo_04.mp4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s"></video>
+      </button>
+      <span class="hero-tag" style="position: absolute; top: 120px; right: -110px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); font-size: 14px; pointer-events: none">tg: @vladagrishankina</span>
+      <span class="hero-tag" style="position: absolute; top: 370px; left: -120px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); font-size: 14px; pointer-events: none">кликни на&nbsp;жвачку ✦</span>
+    </div>
+
+    <h1 class="hero-h1" aria-label="Portfolio" style="margin: -220px 0 0; position: relative; z-index: 2; pointer-events: none; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(56px, 9.8vw, 160px); line-height: 0.9; letter-spacing: -0.03em; text-align: center; white-space: nowrap; filter: drop-shadow(0 14px 30px rgba(205,184,255,0.35))"><span class="chrome-l">P</span><span class="chrome-l">O</span><span class="chrome-l">R</span><span class="chrome-l">T</span><br class="m-br"><span class="chrome-l">F</span><span class="chrome-l">O</span><span class="chrome-l">L</span><span class="chrome-l">I</span><span class="chrome-l">O</span></h1>
+
+    <p style="position: relative; z-index: 2; margin: 36px 0 0; max-width: 720px; text-align: center; font-size: 19px; line-height: 1.55; color: #D8D3E2">
+      Lead Designer в&nbsp;Perfluence и&nbsp;опыт в&nbsp;индийской компании DRIM (2023–2024). 6+&nbsp;лет создаю digital-кейсы, лендинги, промо, презентации, 3D&nbsp;и&nbsp;AI-визуалы для&nbsp;крупных брендов. Управляю частью дизайн-команды и&nbsp;провожу дизайн-ревью.
+    </p>
+
+    <div style="position: relative; z-index: 2; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+      <a href="#works" style="background: #FF5FB0; color: #0B0B0F; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 16px">Смотреть кейсы ↓</a>
+      <a href="#contact" style="border: 1px solid #F5F2FA; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 16px">Связаться →</a>
+    </div>
+  </section>
+
+  <div class="marquee" style="background: #D4FF3F; color: #0B0B0F; padding: 18px 0; transform: rotate(-1.2deg); margin: 16px -20px; white-space: nowrap; overflow: hidden; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.02em">
+    <div data-marquee="1" style="display: inline-flex; will-change: transform">
+      <span style="padding-right: 24px">OZON FRESH ✦ ЗОЛОТОЕ ЯБЛОКО ✦ ЯНДЕКС МУЗЫКА ✦ СБЕРПРАЙМ ✦ АЛЬФА-БАНК ✦ ГАЗПРОМБАНК ✦ САМОКАТ ✦ P&amp;G ✦ FORBES × DRIM ✦ SOSTAV.RU ✦ SÉRA CLINIC ✦</span>
+      <span aria-hidden="true" style="padding-right: 24px">OZON FRESH ✦ ЗОЛОТОЕ ЯБЛОКО ✦ ЯНДЕКС МУЗЫКА ✦ СБЕРПРАЙМ ✦ АЛЬФА-БАНК ✦ ГАЗПРОМБАНК ✦ САМОКАТ ✦ P&amp;G ✦ FORBES × DRIM ✦ SOSTAV.RU ✦ SÉRA CLINIC ✦</span>
+      <span aria-hidden="true" style="padding-right: 24px">OZON FRESH ✦ ЗОЛОТОЕ ЯБЛОКО ✦ ЯНДЕКС МУЗЫКА ✦ СБЕРПРАЙМ ✦ АЛЬФА-БАНК ✦ ГАЗПРОМБАНК ✦ САМОКАТ ✦ P&amp;G ✦ FORBES × DRIM ✦ SOSTAV.RU ✦ SÉRA CLINIC ✦</span>
+      <span aria-hidden="true" style="padding-right: 24px">OZON FRESH ✦ ЗОЛОТОЕ ЯБЛОКО ✦ ЯНДЕКС МУЗЫКА ✦ СБЕРПРАЙМ ✦ АЛЬФА-БАНК ✦ ГАЗПРОМБАНК ✦ САМОКАТ ✦ P&amp;G ✦ FORBES × DRIM ✦ SOSTAV.RU ✦ SÉRA CLINIC ✦</span>
+    </div>
+  </div>
+
+  <!-- WORKS SECTION -->
+  <section id="works" style="max-width: 1320px; margin: 0 auto; padding: 104px 24px 80px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(42px, 6.2vw, 88px); line-height: 0.95"><span style="color: #FF5FB0">✦</span> КЕЙСЫ</h2>
+      <div role="tablist" aria-label="Категории работ" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" role="tab" data-tab="web" aria-selected="true" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Веб и&nbsp;брендинг</button>
+        <button type="button" role="tab" data-tab="banners" aria-selected="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Баннеры и&nbsp;промо</button>
+        <button type="button" role="tab" data-tab="decks" aria-selected="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Презентации</button>
+        <button type="button" role="tab" data-tab="ai" aria-selected="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">3D, Motion и&nbsp;AI</button>
+        <button type="button" role="tab" data-tab="events" aria-selected="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Ивенты и&nbsp;печать</button>
+        <button type="button" role="tab" data-tab="bloggers" aria-selected="false" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Блогеры</button>
+      </div>
+    </div>
+
+    <div class="works-box" style="margin-top: 40px; border-radius: 36px; padding: 40px; background: #0D0B12; border: 1px solid rgba(255,255,255,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06)">
+      <p style="margin: 0 0 28px; max-width: 1040px; font-size: 18px; line-height: 1.55; color: #E6E1EE; text-wrap: pretty" id="works-caption"></p>
+      <div id="works-body"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" style="max-width: 1320px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div class="about-float" style="flex: 1 1 360px; max-width: 460px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 80px rgba(255,95,176,0.35)">
+      <img src="assets/hero/demo_05.jpg" alt="3D-персонаж Влады с розовой папкой портфолио на фоне облаков" style="display: block; width: 100%; height: auto">
+    </div>
+    <div style="flex: 999 1 480px; min-width: 0">
+      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 68px); line-height: 1">Привет, я Влада ✦</h2>
+      <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #D8D3E2; max-width: 660px">
+        Lead Designer в&nbsp;Perfluence с&nbsp;февраля 2020&nbsp;года, а&nbsp;также опыт работы в&nbsp;международной индийской компании <strong>DRIM</strong> (2023–2024). За&nbsp;6+&nbsp;лет реализовала сотни проектов для&nbsp;российских и&nbsp;зарубежных брендов — от&nbsp;Ozon fresh и&nbsp;P&amp;G до&nbsp;конференции Forbes&nbsp;×&nbsp;Drim в&nbsp;Индии и&nbsp;AI-спецпроектов.
+      </p>
+
+      <div class="lead-box">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3F; text-transform: uppercase; margin-bottom: 14px">Лидство и&nbsp;международный опыт</div>
+        <ul class="lead-list">
+          <li><span><strong>Команда дизайна:</strong> помогаю с&nbsp;концепциями, провожу ревью, даю развёрнутую ОС и&nbsp;отвечаю за&nbsp;итоговое качество макетов.</span></li>
+          <li><span><strong>Внутреннее обучение ИИ:</strong> 1,5&nbsp;года назад создала внутри команды курс по&nbsp;Midjourney, чтобы обучить дизайнеров работе с&nbsp;нейросетями.</span></li>
+          <li><span><strong>Съёмочная группа:</strong> ставлю визуальные ТЗ по&nbsp;свету, композиции и&nbsp;стилю, контролирую ретушь и&nbsp;постобработку.</span></li>
+          <li><span><strong>DRIM (Индия, 2023–2024):</strong> международные кампании, конференция Forbes&nbsp;×&nbsp;Drim и&nbsp;проекты для&nbsp;Indian Marketing Awards.</span></li>
+        </ul>
+      </div>
+
+      <p style="margin: 28px 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A9A3B5; text-transform: uppercase">Образование</p>
+      <ul aria-label="Образование" style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px">
+        <li style="padding: 10px 18px; border-radius: 999px; background: #D4FF3F; color: #0B0B0F; font-weight: 600">Высшее: реклама и&nbsp;PR</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Motion-дизайнер в&nbsp;2D и&nbsp;3D · Contented</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Black Figma Box</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Магия пикселей</li>
+      </ul>
+
+      <p style="margin: 24px 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A9A3B5; text-transform: uppercase">Инструменты</p>
+      <ul aria-label="Инструменты" style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px">
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Figma</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Adobe Photoshop</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Adobe Illustrator</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">After Effects</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Cinema 4D</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Midjourney</li>
+        <li style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3)">Nano Banana &amp; AI Video</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DIRECTIONS -->
+  <section id="services" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 80px 24px">
+    <div class="chrome-icons" aria-hidden="true" style="position: absolute; top: 20px; right: 24px; width: 56%; height: 260px; pointer-events: none">
+      <img src="assets/hero/demo_06.png" alt="" style="position: absolute; left: 4%; top: 70px; width: 120px; animation: floaty 6s ease-in-out infinite; animation-delay: -1s; filter: drop-shadow(0 18px 30px rgba(205,184,255,0.3))">
+      <img src="assets/hero/demo_07.png" alt="" style="position: absolute; left: 40%; top: 0px; width: 150px; rotate: 8deg; animation: floaty 7s ease-in-out infinite; animation-delay: -3s; filter: drop-shadow(0 18px 30px rgba(255,95,176,0.3))">
+      <img src="assets/hero/demo_08.png" alt="" style="position: absolute; right: 2%; top: 90px; width: 130px; rotate: -6deg; animation: floaty 5s ease-in-out infinite; filter: drop-shadow(0 18px 30px rgba(205,184,255,0.3))">
+    </div>
+    <h2 class="svc-h2" style="position: relative; margin: 120px 0 40px; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(36px, 4.5vw, 64px)">Направления</h2>
+    <div class="svc-grid">
+      <a href="#works" data-jump="web" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">01</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Веб и&nbsp;брендинг</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Комплексная упаковка брендов: айдентика, лендинги, полиграфия и&nbsp;сетка SMM.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть кейс →</span>
+      </a>
+      <a href="#works" data-jump="banners" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">02</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Баннеры и&nbsp;промо</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">In-app баннеры, витрины, промо-сторис для&nbsp;Золотого Яблока, Сбера, Альфы, Самоката, Яндекс Музыки.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
+      </a>
+      <a href="#works" data-jump="decks" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">03</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Презентации</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Креативные сценарии, кейсы, медиакиты и&nbsp;питчи для&nbsp;Ozon fresh, P&amp;G, Лукойл.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
+      </a>
+      <a href="#works" data-jump="ai" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">04</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">3D, Motion и&nbsp;AI</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">3D-постеры, кастомные анимированные эмодзи для&nbsp;Telegram в&nbsp;After Effects (Самокат) и&nbsp;AI-комикс SOSTAV.ru.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
+      </a>
+      <a href="#works" data-jump="events" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">05</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Ивенты и&nbsp;печать</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Флаеры СберПрайм, печать для&nbsp;конференции Forbes × Drim в&nbsp;Индии, мультипассы и&nbsp;мерч.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
+      </a>
+      <a href="#works" data-jump="bloggers" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
+        <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">06</span>
+        <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Блогеры и&nbsp;кампании</h3>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Дизайн креативов и&nbsp;визуальное сопровождение рекламных интеграций в&nbsp;Telegram.</p>
+        <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 72px; text-align: center">
+    <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #A9A3B5; text-transform: uppercase">Открыта к&nbsp;предложениям</p>
+    <h2 class="contact-h2" aria-label="Давай поработаем?" style="margin: 20px 0 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(36px, 5.6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; color: #F5F2FA">Давай поработаем?</h2>
+    <p style="margin: 18px auto 0; max-width: 520px; font-size: 16px; color: #A9A3B5; line-height: 1.55">Напиши в&nbsp;Telegram или на&nbsp;почту — обсудим задачу, команду или новый проект.</p>
+    <div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+      <a href="https://t.me/vladagrishankina" style="background: #D4FF3F; color: #0B0B0F; padding: 16px 30px; border-radius: 999px; font-weight: 700; font-size: 16px">Telegram @vladagrishankina</a>
+      <a href="mailto:vladagrishankina@gmail.com" style="border: 1px solid rgba(255,255,255,0.35); padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">vladagrishankina@gmail.com</a>
+    </div>
+  </section>
+
+  <footer style="max-width: 1320px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #A9A3B5; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.12)">
+    <span>© 2026 Влада Гришанкина</span>
+    <a href="https://t.me/vladagrishankina">Telegram</a>
+  </footer>
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы" style="position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px">
+  <button type="button" aria-label="Закрыть просмотр" data-lb="close" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: zoom-out"></button>
+  <button type="button" aria-label="Закрыть" data-lb="close" style="position: absolute; top: 20px; right: 20px; z-index: 1; width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); color: #F5F2FA; font-size: 22px; cursor: pointer">✕</button>
+  <img id="lb-img" src="" alt="" style="position: relative; z-index: 1; max-width: min(1140px, 100%); max-height: 78vh; object-fit: contain; border-radius: 20px">
+  <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; color: #F5F2FA">
+    <button type="button" aria-label="Предыдущая работа" data-lb="prev" style="width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); color: #F5F2FA; font-size: 20px; cursor: pointer">←</button>
+    <span style="font-size: 15px; text-align: center; max-width: 560px"><span id="lb-title"></span> <span id="lb-count" style="color: #A9A3B5"></span></span>
+    <button type="button" aria-label="Следующая работа" data-lb="next" style="width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: #FF5FB0; color: #0B0B0F; font-size: 20px; cursor: pointer">→</button>
+  </div>
+</div>
+
+<script>
+{
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* Structured portfolio data with uniform proportional groups */
+  const data = {
+    web: {
+      caption: 'SÉRA Clinic — комплексная дизайн-концепция студии лазерной эпиляции: живой лендинг, фирменный стиль, тактильная полиграфия и визуальная сетка для Instagram.',
+      isSera: true,
+      groups: [
+        {
+          title: 'Полиграфия и SMM-упаковка',
+          meta: 'Единая визуальная система · 3 слайда',
+          grid: 'grid-3',
+          ratio: 'ratio-4-3',
+          fit: 'fit-cover',
+          items: [
+            ['assets/sera/sera_slide_02.jpg', 'Тактильная полиграфия — визитка, сертификат, меню процедур'],
+            ['assets/sera/sera_slide_03.jpg', 'Серия прогревающих сторис для запуска'],
+            ['assets/sera/sera_slide_04.jpg', 'Журнальная лента клиники (9 постов + карусели)']
+          ]
+        }
+      ]
+    },
+    banners: {
+      caption: 'Рекламные баннеры, in-app промо и\u00A0витрины подарков для\u00A0крупных брендов: Золотое Яблоко, Самокат, Яндекс Музыка, Газпромбанк, СберБанк Онлайн, Альфа-Банк, Librederm, Geltek и\u00A0ВкусВилл.',
+      groups: [
+        {
+          title: 'Ключевые промо-баннеры',
+          meta: 'Золотое Яблоко · Самокат',
+          grid: 'grid-2',
+          ratio: 'ratio-1-1',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/banner_new_goldapple.jpg', 'Золотое Яблоко — баннер «Тебе — подарок»'],
+            ['assets/works/banner_new_samokat.jpg', 'Самокат — промо-баннер со скидкой 30%']
+          ]
+        },
+        {
+          title: 'Баннеры витрины подарков',
+          meta: 'Золотое Яблоко · СберПрайм × Okko · Отелло · Яндекс Путешествия · Okko · СберКот',
+          grid: 'grid-2',
+          ratio: 'ratio-strip',
+          fit: 'fit-cover',
+          items: [
+            ['assets/works/banner_strip_goldapple.png', 'Золотое Яблоко — скидка 10%'],
+            ['assets/works/banner_strip_sberprime.png', 'СберПрайм × Okko — подписка до 1 года за 1 ₽'],
+            ['assets/works/banner_new_otello.png', 'Отелло — скидка 20% на первое бронирование'],
+            ['assets/works/banner_new_yatrip.png', 'Яндекс Путешествия — скидка 1 000 ₽'],
+            ['assets/works/banner_new_okko.png', 'Okko — подписка на 60 дней за 1 ₽'],
+            ['assets/works/banner_strip_sberkot.jpg', 'СберКот — играйте и получайте подарки']
+          ]
+        },
+        {
+          title: 'Широкоформатные баннеры',
+          meta: 'Digital & Web · Без обрезки',
+          grid: 'grid-2',
+          ratio: 'ratio-16-9',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/banner_new_yamusic.jpg', 'Яндекс Музыка — 45 дней доступа бесплатно'],
+            ['assets/works/banner_new_gpb.jpg', 'Газпромбанк — сертификат на 3 000 ₽'],
+            ['assets/works/banner_new_librederm.jpg', 'Librederm — бьюти-баннер'],
+            ['assets/works/banner_new_geltek.jpg', 'Geltek — промо-баннер'],
+            ['assets/works/banner_synergy.jpg', 'Университет Синергия — промо-баннер'],
+            ['assets/works/banner_blog_1.jpg', 'Обложки статей для блога Perfluence']
+          ]
+        },
+        {
+          title: 'In-app баннеры и мобильные сторис',
+          meta: 'СберБанк Онлайн · Альфа-Банк · Промокоды',
+          grid: 'grid-4',
+          ratio: 'ratio-9-16',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/banner_app_sber_1.jpg', 'СберБанк Онлайн — баннеры в приложении'],
+            ['assets/works/banner_app_sber_2.jpg', 'СберБанк Онлайн — витрина скидок'],
+            ['assets/works/banner_app_alfa.jpg', 'Альфа-Банк — промо-баннер в приложении'],
+            ['assets/works/banner_app_ui_cards.jpg', 'UI-карточки акций (светлая и тёмная тема)'],
+            ['assets/works/banner_story_event.jpg', 'Сторис-анонс ивента'],
+            ['assets/works/banner_story_ima.jpg', 'Indian Marketing Awards — финалисты'],
+            ['assets/works/banner_story_vv.jpg', 'Промокоды: ВкусВилл и Магнит'],
+            ['assets/works/banner_story_ga.jpg', 'Промокоды: Л’Этуаль и Золотое Яблоко']
+          ]
+        }
+      ]
+    },
+    decks: {
+      caption: 'Минималистичный концепт-медиакит KULTURA (4 слайда: обложка, аудитория, форматы, продакшн-таймлайн) и реальные презентации для Ozon fresh, P&G, Perfluence и Лукойл.',
+      groups: [
+        {
+          title: 'KULTURA — минималистичный медиакит (концепт)',
+          meta: '4 слайда · Швейцарская сетка · 16:9',
+          grid: 'grid-2',
+          ratio: 'ratio-16-9',
+          fit: 'fit-cover',
+          items: [
+            ['assets/works/deck_kultura_01.jpg', 'KULTURA — обложка медиакита 2026'],
+            ['assets/works/deck_kultura_02.jpg', 'KULTURA — аудитория, география и метрики'],
+            ['assets/works/deck_kultura_03.jpg', 'KULTURA — форматы спецпроектов и интеграций'],
+            ['assets/works/deck_kultura_04.jpg', 'KULTURA — пайплайн и таймлайн запуска за 14 дней']
+          ]
+        },
+        {
+          title: 'Реализованные презентации и креативные сценарии',
+          meta: 'Ozon fresh · P&G · Perfluence · Лукойл',
+          grid: 'grid-2',
+          ratio: 'ratio-16-9',
+          fit: 'fit-cover',
+          items: [
+            ['assets/works/deck_ozon_1.jpg', 'Ozon fresh × Perfluence — креативные заходы для блогеров'],
+            ['assets/works/deck_ozon_2.jpg', 'Ozon fresh — сценарий для семейных блогеров'],
+            ['assets/works/deck_pg_1.jpg', 'P&G — разработка креативных сценариев'],
+            ['assets/works/deck_sole_cover.jpg', 'BOTANICA — концепт презентации бьюти-бренда'],
+            ['assets/works/deck_perf_1.jpg', 'Perfluence — №1 платформа для блогеров'],
+            ['assets/works/deck_lukoil_1.jpg', 'Perfluence × Лукойл — инструменты монетизации']
+          ]
+        }
+      ]
+    },
+    ai: {
+      caption: 'Авторские 3D-постеры, кастомные анимированные Telegram-эмодзи для\u00A0Самоката (After Effects — полноценные отдельные эмодзи, не\u00A0просто GIF) и\u00A0AI-комикс «Нейромикс» для\u00A0SOSTAV.ru на\u00A0раннем Midjourney.',
+      videos: {
+        title: 'Самокат — кастомные Telegram-эмодзи (After Effects)',
+        meta: 'Motion Design · Полноценные отдельные эмодзи · Не\u00A0GIF',
+        items: [
+          ['assets/works/samokat_emoji_1.mp4', 'Анимированный набор эмодзи и\u00A0плашек для\u00A0Самоката (превью 1)', 'After Effects · Telegram Custom Emoji'],
+          ['assets/works/samokat_emoji_2.mp4', 'Отдельные кастомные эмодзи в\u00A0действии (превью 2)', 'After Effects · Telegram Custom Emoji']
+        ]
+      },
+      groups: [
+        {
+          title: '3D-постеры и\u00A0предметный арт',
+          meta: '3D Art Direction · Типографика · Плюш и\u00A0стекло',
+          grid: 'grid-2',
+          ratio: 'ratio-1-1',
+          fit: 'fit-cover',
+          items: [
+            ['assets/works/poster_3d_sony.jpg', 'SONY Walkman — 3D-постер с\u00A0надувной типографикой и\u00A0ретро-кассетами'],
+            ['assets/works/poster_3d_charm.jpg', '3D-обвес — плюш, кристальное стекло и\u00A0хром']
+          ]
+        },
+        {
+          title: 'Нейромикс SOSTAV.ru — «Perfluence и\u00A0Шерри»',
+          meta: 'Ранний Midjourney · 4 колонки · 2K',
+          grid: 'grid-4',
+          ratio: 'ratio-1-1',
+          fit: 'fit-cover',
+          noteCard: {
+            kicker: 'SOSTAV.RU · 2022–2023',
+            title: 'Ранний Midjourney до\u00A0ChatGPT',
+            text: 'Когда у\u00A0нейросети был ограниченный функционал, она с\u00A0трудом запоминала лица, и\u00A0собирать цельную серию умел узкий круг специалистов.'
+          },
+          items: [
+            ['assets/works/ai_comic_cover.jpg', 'Обложка AI-комикса «Perfluence и\u00A0Шерри»'],
+            ['assets/works/ai_comic_p1.jpg', 'Кадр 1 — знакомство с\u00A0героем'],
+            ['assets/works/ai_comic_p2.jpg', 'Кадр 2 — город и\u00A0команда'],
+            ['assets/works/ai_comic_p3.jpg', 'Кадр 3 — Шерривилль'],
+            ['assets/works/ai_comic_p4.jpg', 'Кадр 4 — путь к\u00A0цели'],
+            ['assets/works/ai_comic_p5.jpg', 'Кадр 5 — интеграция оффера'],
+            ['assets/works/ai_comic_p6.jpg', 'Кадр 6 — финал истории']
+          ]
+        }
+      ]
+    },
+    events: {
+      caption: 'Печатные флаеры для СберПрайм, полный комплект материалов для международной конференции Forbes × Drim в Индии, мультипассы к пятилетию компании и мерч для Instadium.',
+      groups: [
+        {
+          title: 'СберПрайм — печатные флаеры (А6)',
+          meta: 'Полиграфия · Лицевая и оборот',
+          grid: 'grid-2',
+          ratio: 'ratio-4-3',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/event_sberprime_flyer_1.jpg', 'СберПрайм — печатный флаер А6 (лицевая сторона)'],
+            ['assets/works/event_sberprime_flyer_2.jpg', 'СберПрайм — печатный флаер А6 (оборотная сторона с QR)']
+          ]
+        },
+        {
+          title: 'Forbes × Drim (Индия), Мультипассы и Instadium',
+          meta: 'Конференции · Мерч',
+          grid: 'grid-3',
+          ratio: 'ratio-4-3',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/event_forbes_poster.jpg', 'Forbes × Drim — постер #DRIMFEST'],
+            ['assets/works/event_forbes_desk.jpg', 'Forbes × Drim — стойка регистрации'],
+            ['assets/works/event_forbes_press.jpg', 'Forbes × Drim — публикация в Forbes India'],
+            ['assets/works/event_forbes_welcome.jpg', 'Forbes × Drim — welcome-баннер'],
+            ['assets/works/event_multipass.jpg', 'Мультипассы «5 элемент» к пятилетию Perfluence'],
+            ['assets/works/event_instadium_tshirts.jpg', 'Instadium — дизайн футболок']
+          ]
+        }
+      ]
+    },
+    bloggers: {
+      caption: 'Рекламная кампания приложения СберБанк Онлайн: дизайн креативов и\u00A0визуальное сопровождение интеграций у\u00A0крупных блогеров в\u00A0Telegram.',
+      groups: [
+        {
+          title: 'Интеграции СберБанк Онлайн в\u00A0Telegram',
+          meta: 'Блогеры · Дизайн интеграций',
+          grid: 'grid-4',
+          ratio: 'ratio-9-16',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/blogger_sber_1.jpg', 'СберБанк Онлайн — интеграция в Telegram (1)'],
+            ['assets/works/blogger_sber_2.jpg', 'СберБанк Онлайн — интеграция у Димы Масленникова'],
+            ['assets/works/blogger_sber_3.jpg', 'СберБанк Онлайн — интеграция в Telegram (3)'],
+            ['assets/works/blogger_sber_4.jpg', 'СберБанк Онлайн — интеграция в Telegram (4)']
+          ]
+        }
+      ]
+    }
+  };
+
+  /* Custom cursor */
+  const fine = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cur = $('[data-cursor]');
+  if (cur && fine) {
+    document.documentElement.classList.add('use-cc');
+    window.addEventListener('mousemove', (e) => {
+      cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      cur.style.opacity = '1';
+      const big = e.target && e.target.closest ? e.target.closest('a,button') : null;
+      cur.firstElementChild.style.transform = big ? 'scale(1.45) rotate(-10deg)' : 'none';
+    });
+    document.documentElement.addEventListener('mouseleave', () => { cur.style.opacity = '0'; });
+  } else if (cur) { cur.remove(); }
+
+  /* Hero character with clean monotonic left->center->right frames (skipping eye-dart frames 7..23) */
+  const idle = $('video[data-hero="idle"]');
+  const popv = $('video[data-hero="pop"]');
+  const spr = $('.hero-sprite');
+  const heroBtn = $('#hero-btn');
+  const FRAMES = [0, 1, 2, 3, 4, 5, 6, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
+  let mode = 'idle', idleT = 0;
+  let targetIdx = 6, curIdx = 6, spriteReady = false;
+  const setMode = (m) => {
+    if (mode === m) return;
+    mode = m;
+    idle.style.opacity = m === 'idle' ? '1' : '0';
+    spr.style.opacity = m === 'track' ? '1' : '0';
+    popv.style.opacity = m === 'pop' ? '1' : '0';
+  };
+  if (idle && popv && spr && heroBtn) {
+    idle.muted = true; idle.loop = true; idle.playsInline = true;
+    idle.play().catch(() => {});
+    popv.muted = true; popv.playsInline = true; popv.preload = 'auto';
+
+    const pre = new Image();
+    pre.src = 'assets/hero/demo_00.jpg';
+    const markReady = () => { spriteReady = true; };
+    if (pre.decode) pre.decode().then(markReady).catch(markReady);
+    else pre.onload = markReady;
+
+    window.addEventListener('mousemove', (e) => {
+      if (!spriteReady || mode === 'pop') return;
+      targetIdx = Math.min(1, Math.max(0, e.clientX / (window.innerWidth || 1))) * (FRAMES.length - 1);
+      setMode('track');
+      clearTimeout(idleT);
+      idleT = setTimeout(() => { if (mode === 'track') setMode('idle'); }, 2400);
+    }, { passive: true });
+
+    const trackTick = () => {
+      if (mode === 'track') {
+        curIdx += (targetIdx - curIdx) * 0.22;
+        const f = FRAMES[Math.round(curIdx)];
+        spr.style.backgroundPosition = (f % 6) * 20 + '% ' + Math.floor(f / 6) * 20 + '%';
+      }
+      requestAnimationFrame(trackTick);
+    };
+    requestAnimationFrame(trackTick);
+
+    heroBtn.addEventListener('click', () => {
+      if (mode === 'pop') return;
+      clearTimeout(idleT);
+      popv.currentTime = 0;
+      popv.play().catch(() => {});
+      setMode('pop');
+    });
+    popv.addEventListener('ended', () => setMode('idle'));
+  }
+
+  /* Calm, refined marquee */
+  const track = $('[data-marquee]');
+  let mx = 0, boost = 0, lastY = window.scrollY || 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY || 0;
+    boost = Math.min(3.2, boost + Math.abs(y - lastY) * 0.018);
+    lastY = y;
+  }, { passive: true });
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marqueeTick = () => {
+    if (track) {
+      const q = track.scrollWidth / 4;
+      mx -= 0.35 + boost;
+      if (q && -mx >= q) mx += q;
+      track.style.transform = 'translateX(' + mx + 'px)';
+    }
+    boost *= 0.94;
+    requestAnimationFrame(marqueeTick);
+  };
+  if (!reduce) requestAnimationFrame(marqueeTick);
+
+  /* Scale live SÉRA Clinic iframe preview cleanly to container width */
+  const scaleIframes = () => {
+    document.querySelectorAll('.iframe-wrap').forEach((wrap) => {
+      const iframe = wrap.querySelector('iframe');
+      if (!iframe) return;
+      const s = wrap.clientWidth / 1440;
+      iframe.style.transform = 'scale(' + s + ')';
+    });
+  };
+  window.addEventListener('resize', scaleIframes);
+
+  /* Works tabs + Lightbox */
+  const bodyEl = $('#works-body');
+  const caption = $('#works-caption');
+  const tabBtns = Array.from(document.querySelectorAll('[data-tab]'));
+  const lb = $('#lb'), lbImg = $('#lb-img'), lbTitle = $('#lb-title'), lbCount = $('#lb-count');
+  let tab = 'web', currentFlat = [], lbI = -1;
+
+  const renderWorks = () => {
+    const d = data[tab];
+    caption.textContent = d.caption;
+    currentFlat = [];
+    let html = '';
+
+    if (d.isSera) {
+      const brandIdx = currentFlat.length;
+      currentFlat.push(['assets/sera/sera_slide_01.jpg', 'SÉRA Clinic — фирменный стиль и эстетика бренда']);
+      html += `
+        <div class="sera-hero-grid">
+          <article class="sera-card">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">sera-clinic.ru · Живой лендинг</span>
+              <a href="sera-clinic/index.html" target="_blank" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F">Открыть ↗</a>
+            </div>
+            <a href="sera-clinic/index.html" target="_blank" class="iframe-wrap" aria-label="Открыть живой лендинг SÉRA Clinic">
+              <iframe src="sera-clinic/index.html" title="Превью лендинга SÉRA Clinic" loading="lazy" tabindex="-1"></iframe>
+            </a>
+            <div class="sera-info">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px">SÉRA Clinic — дизайн лендинга</h3>
+                <a href="sera-clinic/index.html" target="_blank" class="case-pill-btn">Открыть живой сайт ↗</a>
+              </div>
+              <p style="margin: 0; font-size: 14px; color: #C9C3D6; line-height: 1.55">Премиальный многосекционный лендинг: журнальная типографика, спокойная палитра (олива, айвори, бронза), калькулятор зон и запись на процедуру.</p>
+            </div>
+          </article>
+
+          <article class="sera-card">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">01 / Брендборд и\u00A0система</span>
+              <button type="button" data-flat="${brandIdx}" style="background: transparent; border: 0; cursor: zoom-in; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF5FB0; padding: 0">Увеличить ↗</button>
+            </div>
+            <button type="button" class="card" data-flat="${brandIdx}" style="gap: 0; flex: 1">
+              <div class="sera-media-wrap">
+                <img src="assets/sera/sera_slide_01.jpg" alt="SÉRA Clinic — фирменный стиль и эстетика бренда">
+              </div>
+              <div class="sera-info">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 41px">
+                  <h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px">Фирменный стиль и\u00A0эстетика</h3>
+                </div>
+                <p style="margin: 0; font-size: 14px; color: #C9C3D6; line-height: 1.55">Логотип, монограмма, шрифтовая пара (Cormorant Garamond + Manrope), цветовая система и\u00A0фотостиль. Кликните, чтобы увеличить.</p>
+              </div>
+            </button>
+          </article>
+        </div>
+      `;
+    }
+
+    if (d.videos) {
+      html += `<div class="group-block">
+        <div class="group-head">
+          <h3 class="group-title">${esc(d.videos.title)}</h3>
+          <span class="group-meta">${esc(d.videos.meta)}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 18px">`;
+      d.videos.items.forEach((v) => {
+        html += `<article class="video-card">
+          <div class="video-stage">
+            <video src="${esc(v[0])}" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="video-meta">
+            <span class="card-label" style="margin: 0">${esc(v[1])}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F; white-space: nowrap">${esc(v[2])}</span>
+          </div>
+        </article>`;
+      });
+      html += `</div></div>`;
+    }
+
+    d.groups.forEach((g) => {
+      html += `<div class="group-block">
+        <div class="group-head">
+          <h3 class="group-title">${esc(g.title)}</h3>
+          <span class="group-meta">${esc(g.meta)}</span>
+        </div>
+        <div class="${g.grid}">`;
+      g.items.forEach((it) => {
+        const idx = currentFlat.length;
+        currentFlat.push(it);
+        html += `<button type="button" class="card" data-flat="${idx}" aria-label="Открыть: ${esc(it[1])}">
+          <div class="card-frame ${g.ratio} ${g.fit}">
+            <img src="${esc(it[0])}" alt="${esc(it[1])}" loading="lazy">
+          </div>
+          <span class="card-label">${esc(it[1])}</span>
+        </button>`;
+      });
+      if (g.noteCard) {
+        html += `<div class="card-frame ${g.ratio}" style="padding: 24px; flex-direction: column; align-items: flex-start; justify-content: space-between; background: linear-gradient(155deg, rgba(212,255,63,0.10), rgba(255,95,176,0.08)); border: 1px solid rgba(255,255,255,0.16)">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F; letter-spacing: 0.08em; text-transform: uppercase">${esc(g.noteCard.kicker)}</span>
+          <div>
+            <h4 style="margin: 0 0 10px; font-family: Unbounded, sans-serif; font-size: 16px; line-height: 1.25; color: #F5F2FA">${esc(g.noteCard.title)}</h4>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #D8D3E2">${esc(g.noteCard.text)}</p>
+          </div>
+        </div>`;
+      }
+      html += `</div></div>`;
+    });
+
+    bodyEl.innerHTML = html;
+    tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    requestAnimationFrame(scaleIframes);
+  };
+
+  tabBtns.forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; renderWorks(); }));
+  document.querySelectorAll('[data-jump]').forEach((a) => {
+    a.addEventListener('click', () => { tab = a.dataset.jump; renderWorks(); });
+  });
+
+  const showLb = (i) => {
+    if (!currentFlat.length) return;
+    lbI = (i + currentFlat.length) % currentFlat.length;
+    lbImg.src = currentFlat[lbI][0];
+    lbImg.alt = currentFlat[lbI][1];
+    lbTitle.textContent = currentFlat[lbI][1];
+    lbCount.textContent = '· ' + (lbI + 1) + ' / ' + currentFlat.length;
+    lb.hidden = false;
+  };
+  const closeLb = () => { lb.hidden = true; lbI = -1; };
+
+  bodyEl.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-flat]');
+    if (c) showLb(Number(c.dataset.flat));
+  });
+
+  lb.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-lb]');
+    if (!a) return;
+    if (a.dataset.lb === 'close') closeLb();
+    if (a.dataset.lb === 'prev') showLb(lbI - 1);
+    if (a.dataset.lb === 'next') showLb(lbI + 1);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showLb(lbI - 1);
+    if (e.key === 'ArrowRight') showLb(lbI + 1);
+  });
+
+  renderWorks();
+}
+</script>
+</body>
+</html>
