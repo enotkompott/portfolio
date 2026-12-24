@@ -89,14 +89,12 @@
   }
   .browser-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    height: 44px; padding: 0 16px; background: #181520; border-bottom: 1px solid rgba(255,255,255,0.1);
+    height: 44px; padding: 0 18px; background: #181520; border-bottom: 1px solid rgba(255,255,255,0.1);
     flex-shrink: 0;
   }
-  .browser-dots { display: flex; gap: 6px; }
-  .browser-dots span { width: 9px; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.25); }
   .browser-url {
     font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9A3B5;
-    background: rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 999px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .iframe-wrap, .sera-media-wrap {
     position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #F9F6F0;
@@ -159,6 +157,25 @@
     content: "✦"; color: #D4FF3F; font-size: 11px;
   }
 
+  .note-card {
+    width: 100%; border-radius: 20px; padding: 22px;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px;
+    background: linear-gradient(155deg, rgba(212,255,63,0.10), rgba(255,95,176,0.08));
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .mobile-bubble-hint { display: none; }
+  .scroll-top-btn {
+    position: fixed; right: 20px; bottom: 22px; z-index: 8000;
+    width: 46px; height: 46px; border-radius: 999px;
+    background: rgba(20, 17, 26, 0.88); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.22); color: #F5F2FA;
+    font-size: 18px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .25s ease, transform .25s ease, border-color .2s ease;
+  }
+  .scroll-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .scroll-top-btn:hover { border-color: #D4FF3F; color: #D4FF3F; }
+
   html { scroll-behavior: smooth; }
   [hidden] { display: none !important; }
   [data-tab][aria-selected="true"] { background: #F5F2FA; color: #0B0B0F; border: 1px solid #F5F2FA; }
@@ -172,13 +189,21 @@
   }
   @media (max-width: 760px) {
     .chrome-icons, .hero-tag { display: none; }
+    .mobile-bubble-hint {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 16px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F5F2FA;
+      letter-spacing: 0.04em;
+    }
     .hero-h1 { font-size: 17.5vw !important; margin-top: -36vw !important; line-height: 0.88 !important; }
     .m-br { display: inline !important; }
-    .contact-h2 { font-size: 15vw !important; }
+    .contact-h2 { font-size: clamp(28px, 8.2vw, 42px) !important; white-space: normal !important; }
     .works-box { padding: 20px !important; border-radius: 28px !important; }
     .marquee { font-size: 18px !important; }
     .svc-h2 { margin-top: 0 !important; }
     .grid-2, .grid-3, .pgrid { grid-template-columns: minmax(0, 1fr) !important; }
+    .note-card { grid-column: 1 / -1; aspect-ratio: auto !important; padding: 20px 22px; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -204,11 +229,13 @@
   </header>
 
   <section id="top" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 24px 24px 64px; min-height: 760px; display: flex; flex-direction: column; align-items: center">
-    <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A9A3B5; text-transform: uppercase">
-      <span>Lead Designer · Perfluence &amp; DRIM</span>
-      <span>С февраля 2020 · 6+ лет в&nbsp;дизайне</span>
+    <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #A9A3B5; text-transform: uppercase">
+      <span>Lead Designer / Perfluence &amp; DRIM</span>
+      <span>С&nbsp;февраля 2020 / 6+ лет в&nbsp;дизайне</span>
       <span>Портфолио 2026</span>
     </div>
+
+    <span class="mobile-bubble-hint">нажми на&nbsp;жвачку ✦</span>
 
     <div style="position: relative; margin-top: 8px; width: 540px; max-width: 92%">
       <button type="button" aria-label="Лопнуть пузырь жвачки" id="hero-btn" class="hero-fade" style="display: block; width: 100%; aspect-ratio: 720 / 1000; padding: 0; border: 0; background: #000000; position: relative; overflow: hidden; cursor: pointer">
@@ -368,6 +395,8 @@
   </footer>
 </div>
 
+<button type="button" id="scroll-top" class="scroll-top-btn" aria-label="Наверх">↑</button>
+
 <!-- ==================== LIGHTBOX ==================== -->
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы" style="position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px">
   <button type="button" aria-label="Закрыть просмотр" data-lb="close" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: zoom-out"></button>
@@ -400,7 +429,7 @@
           items: [
             ['assets/sera/sera_slide_02.jpg', 'Тактильная полиграфия — визитка, сертификат, меню процедур'],
             ['assets/sera/sera_slide_03.jpg', 'Серия прогревающих сторис для запуска'],
-            ['assets/sera/sera_slide_04.jpg', 'Журнальная лента клиники (9 постов + карусели)']
+            ['assets/sera/sera_slide_04.jpg', 'Журнальная лента клиники', '(9\u00A0постов +\u00A0карусели)']
           ]
         }
       ]
@@ -717,9 +746,8 @@
         <div class="sera-hero-grid">
           <article class="sera-card">
             <div class="browser-bar">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
-              <span class="browser-url">sera-clinic.ru · Живой лендинг</span>
-              <a href="sera-clinic/index.html" target="_blank" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F">Открыть ↗</a>
+              <span class="browser-url">sera-clinic.ru / Живой лендинг</span>
+              <a href="sera-clinic/index.html" target="_blank" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F; white-space: nowrap">Открыть →</a>
             </div>
             <a href="sera-clinic/index.html" target="_blank" class="iframe-wrap" aria-label="Открыть живой лендинг SÉRA Clinic">
               <iframe src="sera-clinic/index.html" title="Превью лендинга SÉRA Clinic" loading="lazy" tabindex="-1"></iframe>
@@ -727,17 +755,16 @@
             <div class="sera-info">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
                 <h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px">SÉRA Clinic — дизайн лендинга</h3>
-                <a href="sera-clinic/index.html" target="_blank" class="case-pill-btn">Открыть живой сайт ↗</a>
+                <a href="sera-clinic/index.html" target="_blank" class="case-pill-btn">Открыть живой сайт →</a>
               </div>
-              <p style="margin: 0; font-size: 14px; color: #C9C3D6; line-height: 1.55">Премиальный многосекционный лендинг: журнальная типографика, спокойная палитра (олива, айвори, бронза), калькулятор зон и запись на процедуру.</p>
+              <p style="margin: 0; font-size: 14px; color: #C9C3D6; line-height: 1.55">Премиальный многосекционный лендинг: журнальная типографика, спокойная палитра (олива, айвори, бронза), калькулятор зон и\u00A0запись на\u00A0процедуру.</p>
             </div>
           </article>
 
           <article class="sera-card">
             <div class="browser-bar">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
               <span class="browser-url">01 / Брендборд и\u00A0система</span>
-              <button type="button" data-flat="${brandIdx}" style="background: transparent; border: 0; cursor: zoom-in; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF5FB0; padding: 0">Увеличить ↗</button>
+              <button type="button" data-flat="${brandIdx}" style="background: transparent; border: 0; cursor: zoom-in; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF5FB0; padding: 0; white-space: nowrap">Увеличить →</button>
             </div>
             <button type="button" class="card" data-flat="${brandIdx}" style="gap: 0; flex: 1">
               <div class="sera-media-wrap">
@@ -785,19 +812,23 @@
         <div class="${g.grid}">`;
       g.items.forEach((it) => {
         const idx = currentFlat.length;
-        currentFlat.push(it);
-        html += `<button type="button" class="card" data-flat="${idx}" aria-label="Открыть: ${esc(it[1])}">
+        const fullTitle = it[2] ? it[1] + ' ' + it[2] : it[1];
+        currentFlat.push([it[0], fullTitle]);
+        const labelHtml = it[2]
+          ? `${esc(it[1])}<br><span style="color: #A9A3B5">${esc(it[2])}</span>`
+          : esc(it[1]);
+        html += `<button type="button" class="card" data-flat="${idx}" aria-label="Открыть: ${esc(fullTitle)}">
           <div class="card-frame ${g.ratio} ${g.fit}">
-            <img src="${esc(it[0])}" alt="${esc(it[1])}" loading="lazy">
+            <img src="${esc(it[0])}" alt="${esc(fullTitle)}" loading="lazy">
           </div>
-          <span class="card-label">${esc(it[1])}</span>
+          <span class="card-label">${labelHtml}</span>
         </button>`;
       });
       if (g.noteCard) {
-        html += `<div class="card-frame ${g.ratio}" style="padding: 24px; flex-direction: column; align-items: flex-start; justify-content: space-between; background: linear-gradient(155deg, rgba(212,255,63,0.10), rgba(255,95,176,0.08)); border: 1px solid rgba(255,255,255,0.16)">
+        html += `<div class="note-card ${g.ratio}">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D4FF3F; letter-spacing: 0.08em; text-transform: uppercase">${esc(g.noteCard.kicker)}</span>
           <div>
-            <h4 style="margin: 0 0 10px; font-family: Unbounded, sans-serif; font-size: 16px; line-height: 1.25; color: #F5F2FA">${esc(g.noteCard.title)}</h4>
+            <h4 style="margin: 0 0 10px; font-family: Unbounded, sans-serif; font-size: 15px; line-height: 1.25; color: #F5F2FA">${esc(g.noteCard.title)}</h4>
             <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #D8D3E2">${esc(g.noteCard.text)}</p>
           </div>
         </div>`;
@@ -845,6 +876,15 @@
     if (e.key === 'ArrowLeft') showLb(lbI - 1);
     if (e.key === 'ArrowRight') showLb(lbI + 1);
   });
+
+  /* Scroll-to-top button */
+  const topBtn = $('#scroll-top');
+  if (topBtn) {
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', (window.scrollY || 0) > 500);
+    }, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
 
   renderWorks();
 }
