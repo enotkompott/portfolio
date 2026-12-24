@@ -16,6 +16,7 @@
   a:hover { color: #FF5FB0; }
 
   @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+  .card-frame video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .about-float { animation: floaty 5s ease-in-out infinite; transition: transform .4s ease; }
   .about-float:hover { transform: perspective(900px) rotateY(-8deg) rotateX(4deg) scale(1.03); }
 
@@ -48,7 +49,7 @@
   .card-frame img { display: block; width: 100%; height: 100%; }
   .card-frame.fit-cover img { object-fit: cover; }
   .card-frame.fit-contain { padding: 14px; background: #121018; }
-  .card-frame.fit-contain img { object-fit: contain; border-radius: 12px; }
+  .card-frame.fit-contain img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
   .card-label { font-size: 14px; color: #D8D3E2; line-height: 1.4; }
 
   .ratio-16-10 { aspect-ratio: 16 / 10; }
@@ -282,8 +283,8 @@
 
     <h1 class="hero-h1" aria-label="Portfolio" style="margin: -220px 0 0; position: relative; z-index: 2; pointer-events: none; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(56px, 9.8vw, 160px); line-height: 0.9; letter-spacing: -0.03em; text-align: center; white-space: nowrap; filter: drop-shadow(0 14px 30px rgba(205,184,255,0.35))"><span class="chrome-l">P</span><span class="chrome-l">O</span><span class="chrome-l">R</span><span class="chrome-l">T</span><br class="m-br"><span class="chrome-l">F</span><span class="chrome-l">O</span><span class="chrome-l">L</span><span class="chrome-l">I</span><span class="chrome-l">O</span></h1>
 
-    <p style="position: relative; z-index: 2; margin: 36px 0 0; max-width: 720px; text-align: center; font-size: 19px; line-height: 1.55; color: #D8D3E2">
-      Lead Designer в&nbsp;Perfluence и&nbsp;опыт в&nbsp;индийской компании DRIM (2023–2024). 6+&nbsp;лет создаю digital-кейсы, лендинги, промо, презентации, 3D&nbsp;и&nbsp;AI-визуалы для&nbsp;крупных брендов. Управляю частью дизайн-команды и&nbsp;провожу дизайн-ревью.
+    <p style="position: relative; z-index: 2; margin: 36px 0 0; max-width: 740px; text-align: center; font-size: 19px; line-height: 1.55; color: #D8D3E2; text-wrap: balance">
+      Lead Designer в&nbsp;Perfluence и&nbsp;опыт в&nbsp;индийской компании DRIM (2023–2024). 6+&nbsp;лет создаю digital-кейсы, лендинги, промо, презентации, 3D&nbsp;и&nbsp;AI-визуалы для&nbsp;крупных брендов. Управляю частью дизайн-команды и&nbsp;провожу&nbsp;ревью
     </p>
 
     <div style="position: relative; z-index: 2; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
@@ -405,7 +406,7 @@
       <a href="#works" data-jump="bloggers" class="svc" style="display: flex; flex-direction: column; border-radius: 32px; padding: 30px; background: #17141C; border: 1px solid rgba(255,255,255,0.12); color: #F5F2FA">
         <span style="font-family: 'JetBrains Mono', monospace; color: #FF5FB0">06</span>
         <h3 style="margin: 14px 0 10px; font-family: Unbounded, sans-serif; font-size: 21px">Блогеры и&nbsp;кампании</h3>
-        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Дизайн креативов и&nbsp;визуальное сопровождение рекламных интеграций в&nbsp;Telegram.</p>
+        <p style="margin: 0; color: #D8D3E2; line-height: 1.55; font-size: 15px">Дизайн креативов и&nbsp;рекламных интеграций у&nbsp;блогеров в&nbsp;Telegram.</p>
         <span style="margin-top: auto; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #D4FF3F">Смотреть работы →</span>
       </a>
     </div>
@@ -435,6 +436,7 @@
   <button type="button" aria-label="Закрыть просмотр" data-lb="close" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: zoom-out"></button>
   <button type="button" aria-label="Закрыть" data-lb="close" style="position: absolute; top: 20px; right: 20px; z-index: 1; width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); color: #F5F2FA; font-size: 22px; cursor: pointer">✕</button>
   <img id="lb-img" src="" alt="" style="position: relative; z-index: 1; max-width: min(1140px, 100%); max-height: 78vh; object-fit: contain; border-radius: 20px">
+  <video id="lb-vid" hidden autoplay loop muted playsinline style="position: relative; z-index: 1; max-width: min(1140px, 100%); max-height: 78vh; object-fit: contain; border-radius: 20px"></video>
   <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; color: #F5F2FA">
     <button type="button" aria-label="Предыдущая работа" data-lb="prev" style="width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); color: #F5F2FA; font-size: 20px; cursor: pointer">←</button>
     <span style="font-size: 15px; text-align: center; max-width: 560px"><span id="lb-title"></span> <span id="lb-count" style="color: #A9A3B5"></span></span>
@@ -521,7 +523,7 @@
             ['assets/works/banner_app_sber_1.jpg', 'СберБанк Онлайн — баннеры в приложении'],
             ['assets/works/banner_app_sber_2.jpg', 'СберБанк Онлайн — витрина скидок'],
             ['assets/works/banner_app_alfa.jpg', 'Альфа-Банк — промо-баннер в приложении'],
-            ['assets/works/banner_app_ui_cards.jpg', 'UI-карточки акций (светлая и тёмная тема)'],
+            ['assets/works/banner_app_ui_cards.jpg', 'UI-карточки акций в\u00A0приложении'],
             ['assets/works/banner_story_event.jpg', 'Сторис-анонс ивента'],
             ['assets/works/banner_story_ima.jpg', 'Indian Marketing Awards — финалисты'],
             ['assets/works/banner_story_vv.jpg', 'Промокоды: ВкусВилл и Магнит'],
@@ -531,34 +533,34 @@
       ]
     },
     decks: {
-      caption: 'Минималистичный концепт-медиакит KULTURA (4 слайда: обложка, аудитория, форматы, продакшн-таймлайн) и реальные презентации для Ozon fresh, P&G, Perfluence и Лукойл.',
+      caption: 'Минималистичный медиакит KULTURA, обложки брендинг-презентаций (KINETIC, MUSE, BOTANICA) и\u00A0реализованные презентации для\u00A0Ozon fresh и\u00A0Perfluence. Также среди реализованных проектов под\u00A0NDA — креативные сценарии для\u00A0P&G (Pampers, Pantene, Braun) и\u00A0коммерческие предложения для\u00A0Лукойл.',
       groups: [
         {
           title: 'KULTURA — минималистичный медиакит (концепт)',
-          meta: '4 слайда · Швейцарская сетка · 16:9',
+          meta: '',
           grid: 'grid-2',
           ratio: 'ratio-16-9',
           fit: 'fit-cover',
           items: [
             ['assets/works/deck_kultura_01.jpg', 'KULTURA — обложка медиакита 2026'],
-            ['assets/works/deck_kultura_02.jpg', 'KULTURA — аудитория, география и метрики'],
-            ['assets/works/deck_kultura_03.jpg', 'KULTURA — форматы спецпроектов и интеграций'],
-            ['assets/works/deck_kultura_04.jpg', 'KULTURA — пайплайн и таймлайн запуска за 14 дней']
+            ['assets/works/deck_kultura_02.jpg', 'KULTURA — аудитория, география и\u00A0метрики'],
+            ['assets/works/deck_kultura_03.jpg', 'KULTURA — форматы спецпроектов и\u00A0интеграций'],
+            ['assets/works/deck_kultura_04.jpg', 'KULTURA — пайплайн и\u00A0таймлайн запуска за\u00A014\u00A0дней']
           ]
         },
         {
-          title: 'Реализованные презентации и креативные сценарии',
-          meta: 'Ozon fresh · P&G · Perfluence · Лукойл',
+          title: 'Брендинг-презентации и\u00A0креативные сценарии',
+          meta: 'KINETIC · MUSE · BOTANICA · Ozon fresh · Perfluence',
           grid: 'grid-2',
           ratio: 'ratio-16-9',
           fit: 'fit-cover',
           items: [
-            ['assets/works/deck_ozon_1.jpg', 'Ozon fresh × Perfluence — креативные заходы для блогеров'],
-            ['assets/works/deck_ozon_2.jpg', 'Ozon fresh — сценарий для семейных блогеров'],
-            ['assets/works/deck_pg_1.jpg', 'P&G — разработка креативных сценариев'],
+            ['assets/works/deck_brand_kinetic.jpg', 'KINETIC — брендбук и\u00A0питч-презентация streetwear-бренда'],
+            ['assets/works/deck_brand_muse.jpg', 'MUSE — презентация бренда украшений и\u00A0бьюти (3D-хром)'],
             ['assets/works/deck_sole_cover.jpg', 'BOTANICA — концепт презентации бьюти-бренда'],
-            ['assets/works/deck_perf_1.jpg', 'Perfluence — №1 платформа для блогеров'],
-            ['assets/works/deck_lukoil_1.jpg', 'Perfluence × Лукойл — инструменты монетизации']
+            ['assets/works/deck_ozon_1.jpg', 'Ozon fresh × Perfluence — креативные заходы для\u00A0блогеров'],
+            ['assets/works/deck_ozon_2.jpg', 'Ozon fresh — сценарий для\u00A0семейных блогеров'],
+            ['assets/works/deck_perf_1.jpg', 'Perfluence — №1 платформа для\u00A0блогеров']
           ]
         }
       ]
@@ -582,12 +584,12 @@
           fit: 'fit-cover',
           items: [
             ['assets/works/poster_3d_sony.jpg', 'SONY Walkman — 3D-постер с\u00A0надувной типографикой и\u00A0ретро-кассетами'],
-            ['assets/works/poster_3d_charm.jpg', '3D-обвес — плюш, кристальное стекло и\u00A0хром']
+            ['assets/works/poster_3d_charm.mp4', '3D-обвес — плюш, кристальное стекло и\u00A0хром', '', 'assets/works/poster_3d_charm.jpg']
           ]
         },
         {
           title: 'Нейромикс SOSTAV.ru — «Perfluence и\u00A0Шерри»',
-          meta: 'Ранний Midjourney · 4 колонки · 2K',
+          meta: 'Ранний Midjourney',
           grid: 'grid-4',
           ratio: 'ratio-1-1',
           fit: 'fit-cover',
@@ -609,42 +611,61 @@
       ]
     },
     events: {
-      caption: 'Печатные флаеры для СберПрайм, полный комплект материалов для международной конференции Forbes × Drim в Индии, мультипассы к пятилетию компании и мерч для Instadium.',
+      caption: 'Тактильный печатный брендинг (CLUB 09, MUSE), печатные флаеры для\u00A0СберПрайм, комплект материалов для\u00A0международной конференции Forbes × Drim в\u00A0Индии, мультипассы к\u00A0пятилетию компании и\u00A0мерч для\u00A0Instadium.',
       groups: [
         {
+          title: 'Печатный брендинг и\u00A0полиграфия',
+          meta: 'CLUB 09 · MUSE · Открытки, визитки и\u00A0стикеры',
+          grid: 'grid-2',
+          ratio: 'ratio-4-3',
+          fit: 'fit-cover',
+          items: [
+            ['assets/works/event_print_club09.jpg', 'CLUB 09 — тактильные открытки и\u00A0карточки (Y2K-ризография)'],
+            ['assets/works/event_print_muse.jpg', 'MUSE — визитки с\u00A0фольгой, конверт, VIP-бейдж и\u00A0стикеры']
+          ]
+        },
+        {
           title: 'СберПрайм — печатные флаеры (А6)',
-          meta: 'Полиграфия · Лицевая и оборот',
+          meta: 'Полиграфия · Лицевая и\u00A0оборот',
           grid: 'grid-2',
           ratio: 'ratio-4-3',
           fit: 'fit-contain',
           items: [
             ['assets/works/event_sberprime_flyer_1.jpg', 'СберПрайм — печатный флаер А6 (лицевая сторона)'],
-            ['assets/works/event_sberprime_flyer_2.jpg', 'СберПрайм — печатный флаер А6 (оборотная сторона с QR)']
+            ['assets/works/event_sberprime_flyer_2.jpg', 'СберПрайм — печатный флаер А6 (оборотная сторона с\u00A0QR)']
           ]
         },
         {
-          title: 'Forbes × Drim (Индия), Мультипассы и Instadium',
-          meta: 'Конференции · Мерч',
+          title: 'Forbes × Drim — международная конференция (Индия)',
+          meta: 'Ивент-брендинг · Постер · Пресса · Welcome',
           grid: 'grid-3',
           ratio: 'ratio-4-3',
           fit: 'fit-contain',
           items: [
             ['assets/works/event_forbes_poster.jpg', 'Forbes × Drim — постер #DRIMFEST'],
-            ['assets/works/event_forbes_desk.jpg', 'Forbes × Drim — стойка регистрации'],
-            ['assets/works/event_forbes_press.jpg', 'Forbes × Drim — публикация в Forbes India'],
-            ['assets/works/event_forbes_welcome.jpg', 'Forbes × Drim — welcome-баннер'],
-            ['assets/works/event_multipass.jpg', 'Мультипассы «5 элемент» к пятилетию Perfluence'],
+            ['assets/works/event_forbes_press.jpg', 'Forbes × Drim — публикация в\u00A0Forbes India'],
+            ['assets/works/event_forbes_welcome.jpg', 'Forbes × Drim — welcome-баннер']
+          ]
+        },
+        {
+          title: 'Мерч и\u00A0ивент-материалы',
+          meta: 'Мультипассы · Instadium',
+          grid: 'grid-2',
+          ratio: 'ratio-4-3',
+          fit: 'fit-contain',
+          items: [
+            ['assets/works/event_multipass.jpg', 'Мультипассы «5 элемент» к\u00A0пятилетию Perfluence'],
             ['assets/works/event_instadium_tshirts.jpg', 'Instadium — дизайн футболок']
           ]
         }
       ]
     },
     bloggers: {
-      caption: 'Рекламная кампания приложения СберБанк Онлайн: дизайн креативов и\u00A0визуальное сопровождение интеграций у\u00A0крупных блогеров в\u00A0Telegram.',
+      caption: 'Рекламная кампания приложения СберБанк Онлайн: дизайн креативов для\u00A0интеграций у\u00A0крупных блогеров в\u00A0Telegram.',
       groups: [
         {
           title: 'Интеграции СберБанк Онлайн в\u00A0Telegram',
-          meta: 'Блогеры · Дизайн интеграций',
+          meta: 'Блогеры · Дизайн креативов',
           grid: 'grid-4',
           ratio: 'ratio-9-16',
           fit: 'fit-contain',
@@ -766,7 +787,7 @@
   const bodyEl = $('#works-body');
   const caption = $('#works-caption');
   const tabBtns = Array.from(document.querySelectorAll('[data-tab]'));
-  const lb = $('#lb'), lbImg = $('#lb-img'), lbTitle = $('#lb-title'), lbCount = $('#lb-count');
+  const lb = $('#lb'), lbImg = $('#lb-img'), lbVid = $('#lb-vid'), lbTitle = $('#lb-title'), lbCount = $('#lb-count');
   let tab = 'web', currentFlat = [], lbI = -1;
 
   const renderWorks = () => {
@@ -843,19 +864,24 @@
       html += `<div class="group-block">
         <div class="group-head">
           <h3 class="group-title">${esc(g.title)}</h3>
-          <span class="group-meta">${esc(g.meta)}</span>
+          ${g.meta ? `<span class="group-meta">${esc(g.meta)}</span>` : ''}
         </div>
         <div class="${g.grid}">`;
       g.items.forEach((it) => {
         const idx = currentFlat.length;
         const fullTitle = it[2] ? it[1] + ' ' + it[2] : it[1];
+        const imgClass = it[3] ? ` class="${esc(it[3])}"` : '';
         currentFlat.push([it[0], fullTitle]);
         const labelHtml = it[2]
           ? `${esc(it[1])}<br><span style="color: #A9A3B5">${esc(it[2])}</span>`
           : esc(it[1]);
+        const isVideo = /\.mp4($|\?)/i.test(it[0]);
+        const mediaHtml = isVideo
+          ? `<video src="${esc(it[0])}"${it[3] ? ` poster="${esc(it[3])}"` : ''} autoplay loop muted playsinline preload="auto" aria-label="${esc(fullTitle)}"></video>`
+          : `<img src="${esc(it[0])}" alt="${esc(fullTitle)}" loading="lazy"${imgClass}>`;
         html += `<button type="button" class="card" data-flat="${idx}" aria-label="Открыть: ${esc(fullTitle)}">
           <div class="card-frame ${g.ratio} ${g.fit}">
-            <img src="${esc(it[0])}" alt="${esc(fullTitle)}" loading="lazy">
+            ${mediaHtml}
           </div>
           <span class="card-label">${labelHtml}</span>
         </button>`;
@@ -885,13 +911,26 @@
   const showLb = (i) => {
     if (!currentFlat.length) return;
     lbI = (i + currentFlat.length) % currentFlat.length;
-    lbImg.src = currentFlat[lbI][0];
-    lbImg.alt = currentFlat[lbI][1];
+    const src = currentFlat[lbI][0];
+    const isVid = /\.mp4($|\?)/i.test(src);
+    if (isVid) {
+      lbImg.hidden = true;
+      lbVid.hidden = false;
+      lbVid.src = src;
+      lbVid.muted = true;
+      lbVid.play().catch(() => {});
+    } else {
+      lbVid.pause();
+      lbVid.hidden = true;
+      lbImg.hidden = false;
+      lbImg.src = src;
+      lbImg.alt = currentFlat[lbI][1];
+    }
     lbTitle.textContent = currentFlat[lbI][1];
     lbCount.textContent = '· ' + (lbI + 1) + ' / ' + currentFlat.length;
     lb.hidden = false;
   };
-  const closeLb = () => { lb.hidden = true; lbI = -1; };
+  const closeLb = () => { lbVid.pause(); lb.hidden = true; lbI = -1; };
 
   bodyEl.addEventListener('click', (e) => {
     const c = e.target.closest('[data-flat]');
